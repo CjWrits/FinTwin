@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node dev.mjs",
     "install:all": "npm --prefix server install && npm --prefix client install",
+    "build": "npm run install:all && npm run build:client",
+    "start": "npm --prefix server start",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "start:server": "npm --prefix server start",

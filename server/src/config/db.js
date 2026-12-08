@@ -17,9 +17,9 @@ export async function connectDB() {
 
   if (configuredUri) {
     try {
-      await mongoose.connect(configuredUri, { serverSelectionTimeoutMS: 4000 });
-      console.log(`[DB] Connected to MongoDB at ${configuredUri}`);
-      return { mode: 'external', uri: configuredUri };
+      await mongoose.connect(configuredUri, { serverSelectionTimeoutMS: 5000 });
+      console.log('[DB] Connected to external MongoDB');
+      return { mode: 'external' };
     } catch (err) {
       if (!useEmbedded) {
         throw err;
@@ -28,7 +28,9 @@ export async function connectDB() {
     }
   }
 
-  const dbPath = path.resolve(__dirname, '../../.mongodb-data');
+  const dbPath = process.env.EMBEDDED_MONGO_DIR
+    ? path.resolve(process.env.EMBEDDED_MONGO_DIR)
+    : path.resolve(__dirname, '../../.mongodb-data');
   fs.mkdirSync(dbPath, { recursive: true });
 
   // Clean stale lock file if a prior embedded process exited abruptly

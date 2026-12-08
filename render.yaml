@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fintwin-financial-digital-twin
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: USE_EMBEDDED_MONGO
+        value: "true"
+      - key: MONGODB_URI
+        sync: false

@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -10,6 +13,10 @@ import purchaseRoutes from './routes/purchaseRoutes.js';
 import savingsRoutes from './routes/savingsRoutes.js';
 import simulateRoutes from './routes/simulateRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CLIENT_DIST_DIR = path.resolve(__dirname, '../../client/dist');
+const CLIENT_INDEX_HTML = path.join(CLIENT_DIST_DIR, 'index.html');
 
 export function createApp() {
   const app = express();
@@ -44,6 +51,22 @@ export function createApp() {
   app.use('/api/savings', savingsRoutes);
   app.use('/api/purchase', purchaseRoutes);
   app.use('/api/simulate', simulateRoutes);
+
+  app.use('/api/*', notFoundHandler);
+
+  if (
+    process.env.NODE_ENV !== 'test' &&
+    process.env.SERVE_CLIENT !== 'false' &&
+    fs.existsSync(CLIENT_INDEX_HTML)
+  ) {
+    app.use(express.static(CLIENT_DIST_DIR));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api')) {
+        return next();
+      }
+      return res.sendFile(CLIENT_INDEX_HTML);
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);
