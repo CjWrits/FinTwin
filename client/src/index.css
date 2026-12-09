@@ -9,7 +9,7 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #030712;
+    background-color: #020612;
     color: #e2e8f0;
     overflow-x: hidden;
   }
@@ -29,37 +29,52 @@
   font-family: var(--font-mono);
 }
 
-/* ================= 24/7 CONTINUOUS SCI-FI ANIMATIONS ================= */
+/* ================= HIGH-ENERGY SCI-FI ANIMATIONS ================= */
+@property --holo-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes holoBorderSpin {
+  from {
+    --holo-angle: 0deg;
+  }
+  to {
+    --holo-angle: 360deg;
+  }
+}
+
 @keyframes holoScan {
   0% {
-    transform: translateY(-100%);
+    transform: translateY(-120%);
     opacity: 0;
   }
   15% {
-    opacity: 0.75;
+    opacity: 0.95;
   }
   85% {
-    opacity: 0.75;
+    opacity: 0.95;
   }
   100% {
-    transform: translateY(500%);
+    transform: translateY(520%);
     opacity: 0;
   }
 }
 
 @keyframes laserSweepX {
   0% {
-    transform: translateX(-100%);
+    transform: translateX(-110%);
     opacity: 0;
   }
   20% {
-    opacity: 0.9;
+    opacity: 1;
   }
   80% {
-    opacity: 0.9;
+    opacity: 1;
   }
   100% {
-    transform: translateX(260%);
+    transform: translateX(280%);
     opacity: 0;
   }
 }
@@ -84,19 +99,28 @@
 
 @keyframes gyroTiltA {
   0% {
-    transform: rotateX(62deg) rotateY(15deg) rotateZ(0deg);
+    transform: rotateX(65deg) rotateY(18deg) rotateZ(0deg);
   }
   100% {
-    transform: rotateX(62deg) rotateY(15deg) rotateZ(360deg);
+    transform: rotateX(65deg) rotateY(18deg) rotateZ(360deg);
   }
 }
 
 @keyframes gyroTiltB {
   0% {
-    transform: rotateX(55deg) rotateY(-35deg) rotateZ(360deg);
+    transform: rotateX(58deg) rotateY(-38deg) rotateZ(360deg);
   }
   100% {
-    transform: rotateX(55deg) rotateY(-35deg) rotateZ(0deg);
+    transform: rotateX(58deg) rotateY(-38deg) rotateZ(0deg);
+  }
+}
+
+@keyframes gyroTiltC {
+  0% {
+    transform: rotateX(-52deg) rotateY(42deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(-52deg) rotateY(42deg) rotateZ(360deg);
   }
 }
 
@@ -106,17 +130,17 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-9px);
   }
 }
 
 @keyframes pulseGlow {
   0%,
   100% {
-    box-shadow: 0 0 18px rgba(34, 211, 238, 0.2), inset 0 0 18px rgba(34, 211, 238, 0.08);
+    box-shadow: 0 0 22px rgba(34, 211, 238, 0.28), inset 0 0 20px rgba(34, 211, 238, 0.12);
   }
   50% {
-    box-shadow: 0 0 38px rgba(34, 211, 238, 0.42), inset 0 0 28px rgba(34, 211, 238, 0.16);
+    box-shadow: 0 0 46px rgba(34, 211, 238, 0.55), inset 0 0 32px rgba(34, 211, 238, 0.22);
   }
 }
 
@@ -134,15 +158,15 @@
     background-position: 0px 0px, 0px 0px;
   }
   100% {
-    background-position: 48px 48px, 48px 48px;
+    background-position: 44px 44px, 44px 44px;
   }
 }
 
 @keyframes eqPulse {
   0%,
   100% {
-    transform: scaleY(0.28);
-    opacity: 0.55;
+    transform: scaleY(0.22);
+    opacity: 0.5;
   }
   50% {
     transform: scaleY(1);
@@ -161,14 +185,14 @@
 
 @keyframes riseParticle {
   0% {
-    transform: translateY(24px) scale(0.6);
+    transform: translateY(28px) scale(0.6);
     opacity: 0;
   }
-  25% {
-    opacity: 0.85;
+  20% {
+    opacity: 0.95;
   }
   100% {
-    transform: translateY(-76px) scale(1.1);
+    transform: translateY(-96px) scale(1.25);
     opacity: 0;
   }
 }
@@ -191,10 +215,22 @@
   }
 }
 
+@keyframes bracketPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -202,55 +238,84 @@
   }
 }
 
-/* Holographic Grid */
+/* Holographic Perspective Grid */
 .holo-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  animation: gridDrift 20s linear infinite;
+    linear-gradient(to right, rgba(34, 211, 238, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.11) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: gridDrift 14s linear infinite;
 }
 
-/* Holographic Glass Panels */
+/* Holographic Glass Panels with Animated Perimeter Energy Trace */
 .holo-card {
   position: relative;
   background: linear-gradient(
     145deg,
-    rgba(10, 20, 42, 0.84) 0%,
-    rgba(6, 12, 27, 0.9) 100%
+    rgba(9, 19, 44, 0.86) 0%,
+    rgba(4, 10, 24, 0.92) 100%
   );
-  border: 1px solid rgba(34, 211, 238, 0.24);
+  border: 1px solid rgba(34, 211, 238, 0.28);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow:
-    0 12px 40px -15px rgba(2, 6, 23, 0.9),
-    0 0 24px -10px rgba(34, 211, 238, 0.22),
-    inset 0 1px 0 rgba(165, 243, 252, 0.14);
+    0 14px 42px -12px rgba(2, 6, 23, 0.95),
+    0 0 28px -8px rgba(34, 211, 238, 0.28),
+    inset 0 1px 0 rgba(165, 243, 252, 0.16);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
+.holo-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--holo-angle),
+    transparent 0deg,
+    transparent 260deg,
+    rgba(34, 211, 238, 0.85) 310deg,
+    rgba(52, 211, 153, 0.85) 340deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: holoBorderSpin 5.5s linear infinite;
+  opacity: 0.72;
+}
+
 .holo-card:hover {
-  border-color: rgba(34, 211, 238, 0.55);
+  border-color: rgba(34, 211, 238, 0.65);
   box-shadow:
-    0 18px 46px -14px rgba(2, 6, 23, 0.95),
-    0 0 34px -6px rgba(34, 211, 238, 0.35),
-    inset 0 1px 0 rgba(165, 243, 252, 0.25);
+    0 20px 50px -12px rgba(2, 6, 23, 0.95),
+    0 0 38px -4px rgba(34, 211, 238, 0.45),
+    inset 0 1px 0 rgba(165, 243, 252, 0.28);
+}
+
+.holo-card:hover::before {
+  opacity: 1;
+  animation-duration: 2.6s;
 }
 
 .holo-card-interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.008);
 }
 
 .holo-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(34, 211, 238, 0.035) 0px,
-    rgba(34, 211, 238, 0.035) 1px,
+    rgba(34, 211, 238, 0.04) 0px,
+    rgba(34, 211, 238, 0.04) 1px,
     transparent 1px,
-    transparent 4px
+    transparent 3px
   );
 }
 
@@ -259,72 +324,75 @@
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 44px;
+  height: 52px;
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(34, 211, 238, 0.16),
+    rgba(34, 211, 238, 0.22),
     transparent
   );
   pointer-events: none;
-  animation: holoScan 4.5s linear infinite;
+  animation: holoScan 3.4s linear infinite;
 }
 
-/* Continuous horizontal laser sweep */
 .holo-laser-x {
   position: relative;
   overflow: hidden;
 }
 
-.holo-laser-x::before {
+.holo-laser-x::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 35%;
+  width: 38%;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(34, 211, 238, 0.18),
+    rgba(34, 211, 238, 0.2),
     transparent
   );
   pointer-events: none;
-  animation: laserSweepX 3.8s linear infinite;
+  animation: laserSweepX 3.2s linear infinite;
 }
 
-/* Animated Progress Energy Bar */
+.bracket-pulse {
+  animation: bracketPulse 2.4s ease-in-out infinite;
+}
+
+/* Animated Energy Progress Bars */
 .energy-bar-cyan {
-  background: linear-gradient(90deg, #06b6d4, #22d3ee, #67e8f9, #06b6d4);
+  background: linear-gradient(90deg, #06b6d4, #22d3ee, #a5f3fc, #22d3ee, #06b6d4);
   background-size: 200% 100%;
-  animation: energyFlow 2.2s linear infinite;
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.65);
+  animation: energyFlow 1.6s linear infinite;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.8);
 }
 
 .energy-bar-emerald {
-  background: linear-gradient(90deg, #059669, #34d399, #5eead4, #059669);
+  background: linear-gradient(90deg, #059669, #34d399, #a7f3d0, #34d399, #059669);
   background-size: 200% 100%;
-  animation: energyFlow 2.2s linear infinite;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.65);
+  animation: energyFlow 1.6s linear infinite;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.8);
 }
 
 .energy-bar-amber {
-  background: linear-gradient(90deg, #d97706, #fbbf24, #fde68a, #d97706);
+  background: linear-gradient(90deg, #d97706, #fbbf24, #fef08a, #fbbf24, #d97706);
   background-size: 200% 100%;
-  animation: energyFlow 1.6s linear infinite;
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.65);
+  animation: energyFlow 1.2s linear infinite;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.8);
 }
 
 .energy-bar-rose {
-  background: linear-gradient(90deg, #e11d48, #fb7185, #fda4af, #e11d48);
+  background: linear-gradient(90deg, #e11d48, #fb7185, #fecdd3, #fb7185, #e11d48);
   background-size: 200% 100%;
-  animation: energyFlow 1.3s linear infinite;
-  box-shadow: 0 0 18px rgba(244, 63, 94, 0.75);
+  animation: energyFlow 0.9s linear infinite;
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.9);
 }
 
 /* HUD Inputs */
 .holo-input {
-  background: rgba(5, 12, 28, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(5, 12, 28, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.28);
   color: #f1f5f9;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -332,7 +400,7 @@
 .holo-input:focus {
   outline: none;
   border-color: #22d3ee;
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16), 0 0 18px rgba(34, 211, 238, 0.24);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2), 0 0 22px rgba(34, 211, 238, 0.3);
 }
 
 .holo-input::placeholder {
@@ -343,17 +411,19 @@
 .cyber-btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #7c3aed 100%);
+  background-size: 200% 200%;
+  animation: energyFlow 4s ease infinite;
   color: #ffffff;
-  border: 1px solid rgba(103, 232, 249, 0.55);
-  box-shadow: 0 0 22px rgba(34, 211, 238, 0.32);
+  border: 1px solid rgba(103, 232, 249, 0.65);
+  box-shadow: 0 0 26px rgba(34, 211, 238, 0.4);
   transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .cyber-btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 0 32px rgba(34, 211, 238, 0.55);
-  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 0 38px rgba(34, 211, 238, 0.68);
+  filter: brightness(1.15);
 }
 
 .cyber-btn-primary::after {
@@ -366,7 +436,7 @@
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.35),
     transparent
   );
   transform: skewX(-20deg);
@@ -377,68 +447,71 @@
   left: 130%;
 }
 
-/* Utility classes for 24/7 continuous motion */
+/* Motion Utilities */
 .animate-orbit-slow {
-  animation: orbitSpin 12s linear infinite;
+  animation: orbitSpin 10s linear infinite;
 }
 
 .animate-orbit-fast {
-  animation: orbitSpin 5.5s linear infinite;
+  animation: orbitSpin 4.2s linear infinite;
 }
 
 .animate-orbit-reverse {
-  animation: orbitReverse 8s linear infinite;
+  animation: orbitReverse 6.5s linear infinite;
 }
 
 .animate-gyro-a {
-  animation: gyroTiltA 7s linear infinite;
+  animation: gyroTiltA 5.2s linear infinite;
 }
 
 .animate-gyro-b {
-  animation: gyroTiltB 9s linear infinite;
+  animation: gyroTiltB 6.8s linear infinite;
+}
+
+.animate-gyro-c {
+  animation: gyroTiltC 8.2s linear infinite;
 }
 
 .animate-holo-float {
-  animation: holoFloat 3.6s ease-in-out infinite;
+  animation: holoFloat 3s ease-in-out infinite;
 }
 
 .animate-pulse-glow {
-  animation: pulseGlow 2.6s ease-in-out infinite;
+  animation: pulseGlow 2.2s ease-in-out infinite;
 }
 
 .animate-radar-sweep {
-  animation: radarSweep 3.2s linear infinite;
+  animation: radarSweep 2.6s linear infinite;
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeStream 22s linear infinite;
+  animation: marqueeStream 18s linear infinite;
 }
 
 .animate-wave-shift {
-  animation: waveShift 3.5s linear infinite;
+  animation: waveShift 2.8s linear infinite;
 }
 
 .animate-fade-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeInUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(3, 7, 18, 0.8);
+  background: rgba(2, 6, 18, 0.9);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.35);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.65);
 }

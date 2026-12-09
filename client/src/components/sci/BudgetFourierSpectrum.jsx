@@ -1,9 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * 24/7 Scientific Fourier Harmonic & Spectral Analyzer Canvas for Budgets:
- * Computes multi-harmonic interference waves + vertical spectral load bars
- * directly from actual category budget utilizations.
+ * High-Energy 24/7 Fourier Harmonic & FFT Waterfall Peak-Hold Spectrum for Budgets.
  */
 export default function BudgetFourierSpectrum({ budgets = [] }) {
   const canvasRef = useRef(null);
@@ -20,7 +18,7 @@ export default function BudgetFourierSpectrum({ budgets = [] }) {
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(320, Math.floor(rect.width));
-      const h = 112;
+      const h = 158;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -33,46 +31,47 @@ export default function BudgetFourierSpectrum({ budgets = [] }) {
     };
     window.addEventListener('resize', onResize);
 
-    // Derive harmonic weights from real budgets
     const harmonics =
       budgets.length > 0
         ? budgets.map((b, idx) => ({
-            amp: Math.min(1.4, Math.max(0.25, b.utilizationPct / 100)),
+            amp: Math.min(1.45, Math.max(0.28, b.utilizationPct / 100)),
             freq: 1.5 + idx * 0.9,
-            speed: 1.4 + (b.utilizationPct > 80 ? 1.5 : 0.4),
+            speed: 1.8 + (b.utilizationPct > 80 ? 1.8 : 0.6),
             status: b.status,
             label: b.category.slice(0, 4).toUpperCase(),
-            pct: Math.round(b.utilizationPct),
           }))
         : [
-            { amp: 0.45, freq: 2, speed: 1.6, status: 'ok', label: 'BASE', pct: 45 },
-            { amp: 0.35, freq: 3.5, speed: 1.2, status: 'ok', label: 'SYNC', pct: 35 },
+            { amp: 0.55, freq: 2, speed: 2.0, status: 'ok', label: 'BASE' },
+            { amp: 0.42, freq: 3.5, speed: 1.6, status: 'ok', label: 'SYNC' },
           ];
 
+    const peakHolds = new Array(12).fill(20);
     let t = 0;
+
     const draw = () => {
-      t += 0.032;
+      t += 0.04;
       const { w, h } = dims;
       ctx.clearRect(0, 0, w, h);
 
-      // Scientific coordinate grid & axis ticks
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.1)';
+      // Scientific coordinate grid
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.12)';
       ctx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 40) {
+      for (let gx = 0; gx < w; gx += 36) {
         ctx.beginPath();
         ctx.moveTo(gx, 0);
         ctx.lineTo(gx, h);
         ctx.stroke();
       }
-      ctx.beginPath();
-      ctx.moveTo(0, h / 2);
-      ctx.lineTo(w, h / 2);
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
-      ctx.stroke();
+      for (let gy = 20; gy < h; gy += 30) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
 
-      // Left 58%: Multi-harmonic Fourier Superposition Wave
+      // Left 58%: Glowing Filled Fourier Interference Waveform
       const waveW = Math.floor(w * 0.58);
-      ctx.beginPath();
+      const wavePoints = [];
       for (let x = 0; x <= waveW; x += 2) {
         const nx = (x / waveW) * Math.PI * 2;
         let ySum = 0;
@@ -80,51 +79,76 @@ export default function BudgetFourierSpectrum({ budgets = [] }) {
           const hm = harmonics[k];
           ySum += (hm.amp / harmonics.length) * Math.sin(nx * hm.freq - t * hm.speed + k);
         }
-        const py = h / 2 + ySum * (h * 0.55);
+        wavePoints.push({ x, y: h / 2 + ySum * (h * 0.58) });
+      }
+
+      // Area fill under wave
+      const waveGrad = ctx.createLinearGradient(0, 0, 0, h);
+      waveGrad.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
+      waveGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.08)');
+      waveGrad.addColorStop(1, 'rgba(139, 92, 246, 0.25)');
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      wavePoints.forEach((pt) => ctx.lineTo(pt.x, pt.y));
+      ctx.lineTo(waveW, h / 2);
+      ctx.closePath();
+      ctx.fillStyle = waveGrad;
+      ctx.fill();
+
+      // Primary glowing curve
+      ctx.beginPath();
+      wavePoints.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.strokeStyle = '#22d3ee';
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = '#22d3ee';
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Secondary harmonic wave
+      ctx.beginPath();
+      for (let x = 0; x <= waveW; x += 3) {
+        const nx = (x / waveW) * Math.PI * 2;
+        const py = h / 2 + Math.cos(nx * 3.2 + t * 1.9) * (h * 0.24);
         if (x === 0) ctx.moveTo(x, py);
         else ctx.lineTo(x, py);
       }
-      ctx.strokeStyle = '#22d3ee';
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Sweeping Laser Phase Scanner
+      const scanX = (t * 68) % waveW;
+      ctx.beginPath();
+      ctx.moveTo(scanX, 0);
+      ctx.lineTo(scanX, h);
+      ctx.strokeStyle = 'rgba(167, 139, 250, 0.85)';
       ctx.lineWidth = 2;
-      ctx.shadowColor = '#22d3ee';
+      ctx.shadowColor = '#a78bfa';
       ctx.shadowBlur = 10;
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // Secondary phase-shifted carrier wave
-      ctx.beginPath();
-      for (let x = 0; x <= waveW; x += 3) {
-        const nx = (x / waveW) * Math.PI * 2;
-        const py = h / 2 + Math.cos(nx * 2.5 + t * 1.3) * (h * 0.22);
-        if (x === 0) ctx.moveTo(x, py);
-        else ctx.lineTo(x, py);
-      }
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      // Moving phase cursor
-      const scanX = ((t * 45) % waveW);
-      ctx.beginPath();
-      ctx.moveTo(scanX, 6);
-      ctx.lineTo(scanX, h - 6);
-      ctx.strokeStyle = 'rgba(167, 139, 250, 0.65)';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      // Right 40%: Live FFT-style Category Load Spectrum Bars
-      const specStart = waveW + 18;
+      // Right 40%: Live FFT Spectrum Bars + Falling Peak-Hold Caps
+      const specStart = waveW + 16;
       const specW = w - specStart - 10;
-      const barCount = Math.max(harmonics.length, 6);
+      const barCount = Math.max(harmonics.length, 8);
       const slotW = specW / barCount;
 
       for (let i = 0; i < barCount; i += 1) {
         const hm = harmonics[i % harmonics.length];
-        const osc = 0.82 + 0.18 * Math.sin(t * 2.6 + i * 1.3);
-        const barH = Math.max(8, Math.min(h - 24, hm.amp * (h - 28) * osc));
+        const osc = 0.72 + 0.28 * Math.sin(t * 3.4 + i * 1.15);
+        const barH = Math.max(12, Math.min(h - 28, hm.amp * (h - 32) * osc));
+        if (barH > peakHolds[i]) peakHolds[i] = barH;
+        else peakHolds[i] = Math.max(barH, peakHolds[i] - 0.55);
+
         const bx = specStart + i * slotW + 3;
-        const bw = Math.max(6, slotW - 6);
-        const by = h - 18 - barH;
+        const bw = Math.max(7, slotW - 6);
+        const by = h - 20 - barH;
+        const peakY = h - 20 - peakHolds[i] - 4;
 
         const barColor =
           hm.status === 'exceeded'
@@ -133,17 +157,25 @@ export default function BudgetFourierSpectrum({ budgets = [] }) {
               ? '#fbbf24'
               : '#34d399';
 
-        ctx.fillStyle = `${barColor}33`;
-        ctx.fillRect(bx, 10, bw, h - 28);
+        ctx.fillStyle = `${barColor}22`;
+        ctx.fillRect(bx, 10, bw, h - 30);
 
-        ctx.fillStyle = barColor;
+        const barGrad = ctx.createLinearGradient(0, by, 0, h - 20);
+        barGrad.addColorStop(0, '#ffffff');
+        barGrad.addColorStop(0.2, barColor);
+        barGrad.addColorStop(1, `${barColor}55`);
+        ctx.fillStyle = barGrad;
         ctx.shadowColor = barColor;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = 10;
         ctx.fillRect(bx, by, bw, barH);
         ctx.shadowBlur = 0;
 
+        // Floating peak-hold cap
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(bx, peakY, bw, 2.5);
+
         if (i < harmonics.length) {
-          ctx.fillStyle = '#94a3b8';
+          ctx.fillStyle = '#cbd5e1';
           ctx.font = '9px "JetBrains Mono", monospace';
           ctx.fillText(hm.label, bx, h - 5);
         }
@@ -163,18 +195,18 @@ export default function BudgetFourierSpectrum({ budgets = [] }) {
     <div className="w-full">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
           <span className="font-mono-tech text-[11px] uppercase tracking-widest text-cyan-200">
-            Fourier Budget Harmonic &amp; Load Spectrum // Σ Aₙ sin(nωt + φ)
+            Fourier Budget Harmonic &amp; FFT Peak-Hold Analyzer // Σ Aₙ sin(nωt + φ)
           </span>
         </div>
         <span className="font-mono-tech text-[10px] text-emerald-300 uppercase">
-          60fps Real-Time Phase Monitor
+          60fps Real-Time Spectrum
         </span>
       </div>
       <canvas
         ref={canvasRef}
-        className="w-full h-[112px] rounded-xl bg-slate-950/75 border border-cyan-500/20"
+        className="w-full h-[158px] rounded-xl bg-slate-950/85 border border-cyan-400/30"
       />
     </div>
   );

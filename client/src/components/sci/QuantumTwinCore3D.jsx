@@ -1,14 +1,16 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * 3D Perspective Financial Digital Twin Hologram Projector:
- * Renders a parametric rotating 3D torus-knot / geodesic core + 3 inclined
- * telemetry orbital rings with moving vector satellites driven by live metrics.
+ * High-Energy J.A.R.V.I.S. 3D Quantum Hologram Reactor:
+ * - Outer degree-ticked azimuth HUD ring with sweeping conic radar
+ * - 3D Rotating Parametric Trefoil Knot + Geodesic Wireframe Core
+ * - 3 Inclined Keplerian Orbital Rings with trailing luminous comets
  */
 export default function QuantumTwinCore3D({
   budgetUsedPct = 0,
   savingsProgressPct = 0,
   healthy = true,
+  size = 240,
 }) {
   const canvasRef = useRef(null);
 
@@ -20,141 +22,186 @@ export default function QuantumTwinCore3D({
 
     let animId = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const size = 210;
     canvas.width = size * dpr;
     canvas.height = size * dpr;
     ctx.scale(dpr, dpr);
 
     const cx = size / 2;
     const cy = size / 2;
+    const scaleFactor = size / 240;
 
-    // Parametric 3D Torus mesh points
-    const uSteps = 22;
-    const vSteps = 10;
-    const R = 42;
-    const r = 13;
-    const torusPts = [];
-    for (let i = 0; i < uSteps; i += 1) {
-      const u = (i / uSteps) * Math.PI * 2;
-      for (let j = 0; j < vSteps; j += 1) {
-        const v = (j / vSteps) * Math.PI * 2;
-        torusPts.push({
-          x: (R + r * Math.cos(v)) * Math.cos(u),
-          y: (R + r * Math.cos(v)) * Math.sin(u),
-          z: r * Math.sin(v),
-          uIdx: i,
-          vIdx: j,
+    // 3D Parametric Trefoil Knot points (high-tech quantum topology)
+    const knotCount = 120;
+    const knotPts = Array.from({ length: knotCount }, (_, i) => {
+      const p = (i / knotCount) * Math.PI * 2;
+      return {
+        x: (Math.sin(p) + 2 * Math.sin(2 * p)) * 13 * scaleFactor,
+        y: (Math.cos(p) - 2 * Math.cos(2 * p)) * 13 * scaleFactor,
+        z: -Math.sin(3 * p) * 18 * scaleFactor,
+      };
+    });
+
+    // Inner Octahedral/Icosahedral Geodesic Cage
+    const cagePts = [];
+    const ringsLat = 5;
+    const segLon = 10;
+    for (let i = 1; i < ringsLat; i += 1) {
+      const phi = (i / ringsLat) * Math.PI;
+      for (let j = 0; j < segLon; j += 1) {
+        const theta = (j / segLon) * Math.PI * 2;
+        cagePts.push({
+          x: Math.sin(phi) * Math.cos(theta) * 52 * scaleFactor,
+          y: Math.cos(phi) * 52 * scaleFactor,
+          z: Math.sin(phi) * Math.sin(theta) * 52 * scaleFactor,
         });
       }
     }
 
     let t = 0;
     const draw = () => {
-      t += 0.018;
+      t += 0.026;
       ctx.clearRect(0, 0, size, size);
 
-      // Subtle holographic projector radial floor glow
-      const floorGrad = ctx.createRadialGradient(cx, cy + 56, 4, cx, cy + 56, 68);
-      floorGrad.addColorStop(0, healthy ? 'rgba(34, 211, 238, 0.28)' : 'rgba(251, 113, 133, 0.28)');
-      floorGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = floorGrad;
+      const primary = healthy ? '#22d3ee' : '#fb7185';
+      const secondary = '#34d399';
+      const tertiary = '#a78bfa';
+
+      // Holographic emitter base light cone
+      const cone = ctx.createRadialGradient(cx, cy, 4, cx, cy, 112 * scaleFactor);
+      cone.addColorStop(0, healthy ? 'rgba(34,211,238,0.28)' : 'rgba(251,113,133,0.3)');
+      cone.addColorStop(0.55, 'rgba(139,92,246,0.09)');
+      cone.addColorStop(1, 'transparent');
+      ctx.fillStyle = cone;
       ctx.fillRect(0, 0, size, size);
 
-      // Rotate torus around X and Y
-      const ax = 0.65 + Math.sin(t * 0.6) * 0.2;
-      const ay = t * 0.85;
+      // 1. Outer Rotating Azimuth HUD Ring with Degree Ticks
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(t * 0.4);
+      const outerR = 108 * scaleFactor;
+      ctx.beginPath();
+      ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+      ctx.strokeStyle = `${primary}55`;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([8, 6]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      for (let d = 0; d < 48; d += 1) {
+        const a = (d / 48) * Math.PI * 2;
+        const len = d % 4 === 0 ? 10 * scaleFactor : 5 * scaleFactor;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (outerR - len), Math.sin(a) * (outerR - len));
+        ctx.lineTo(Math.cos(a) * outerR, Math.sin(a) * outerR);
+        ctx.strokeStyle = d % 4 === 0 ? primary : `${primary}55`;
+        ctx.lineWidth = d % 4 === 0 ? 1.8 : 1;
+        ctx.stroke();
+      }
+
+      // Sweeping conic radar wedge
+      ctx.rotate(t * 1.4);
+      const wedge = ctx.createRadialGradient(0, 0, 8, 0, 0, outerR);
+      wedge.addColorStop(0, `${primary}44`);
+      wedge.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, outerR, 0, 0.75);
+      ctx.closePath();
+      ctx.fillStyle = wedge;
+      ctx.fill();
+      ctx.restore();
+
+      // 2. 3D Projected Geodesic Cage + Trefoil Knot
+      const ax = t * 0.75;
+      const ay = t * 1.15;
       const cosX = Math.cos(ax);
       const sinX = Math.sin(ax);
       const cosY = Math.cos(ay);
       const sinY = Math.sin(ay);
 
-      const proj = torusPts.map((p) => {
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-        const scale = 190 / (190 - z2);
-        return {
-          sx: cx + x1 * scale,
-          sy: cy + y2 * scale,
-          z: z2,
-        };
-      });
+      const project = (pt) => {
+        const x1 = pt.x * cosY - pt.z * sinY;
+        const z1 = pt.x * sinY + pt.z * cosY;
+        const y2 = pt.y * cosX - z1 * sinX;
+        const z2 = pt.y * sinX + z1 * cosX;
+        const p = 240 / (240 - z2);
+        return { sx: cx + x1 * p, sy: cy + y2 * p, z: z2 };
+      };
 
-      // Draw torus meridian + latitude wireframe lines
-      ctx.lineWidth = 0.85;
-      for (let i = 0; i < uSteps; i += 1) {
-        for (let j = 0; j < vSteps; j += 1) {
-          const idx = i * vSteps + j;
-          const nextU = ((i + 1) % uSteps) * vSteps + j;
-          const nextV = i * vSteps + ((j + 1) % vSteps);
-          const a = proj[idx];
-          const b = proj[nextU];
-          const c = proj[nextV];
-
-          const alphaU = Math.max(0.08, (a.z + 30) / 90);
+      // Draw cage vertices
+      const projCage = cagePts.map(project);
+      for (let i = 0; i < projCage.length; i += 1) {
+        const pt = projCage[i];
+        const next = projCage[(i + 1) % projCage.length];
+        if (i % segLon !== segLon - 1) {
           ctx.beginPath();
-          ctx.moveTo(a.sx, a.sy);
-          ctx.lineTo(b.sx, b.sy);
-          ctx.strokeStyle = healthy
-            ? `rgba(34, 211, 238, ${Math.min(0.65, alphaU).toFixed(2)})`
-            : `rgba(251, 113, 133, ${Math.min(0.65, alphaU).toFixed(2)})`;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(a.sx, a.sy);
-          ctx.lineTo(c.sx, c.sy);
-          ctx.strokeStyle = `rgba(52, 211, 153, ${(alphaU * 0.45).toFixed(2)})`;
+          ctx.moveTo(pt.sx, pt.sy);
+          ctx.lineTo(next.sx, next.sy);
+          ctx.strokeStyle = `rgba(167,139,250,${Math.max(0.12, (pt.z + 60) / 140).toFixed(2)})`;
+          ctx.lineWidth = 0.85;
           ctx.stroke();
         }
       }
 
-      // 3 Inclined Keplerian Telemetry Rings + Orbiting Satellites
-      const rings = [
-        { rx: 84, ry: 28, tilt: -0.35, speed: 1.4, color: '#22d3ee', label: `B:${budgetUsedPct}%` },
-        { rx: 76, ry: 24, tilt: 0.52, speed: -1.1, color: '#34d399', label: `S:${savingsProgressPct}%` },
-        { rx: 92, ry: 18, tilt: 0.08, speed: 0.75, color: '#a78bfa', label: 'TWIN' },
+      // Draw luminous 3D Trefoil Knot ribbon
+      const projKnot = knotPts.map(project);
+      for (let i = 0; i < projKnot.length; i += 1) {
+        const a = projKnot[i];
+        const b = projKnot[(i + 1) % projKnot.length];
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.strokeStyle = i % 2 === 0 ? primary : secondary;
+        ctx.lineWidth = a.z > 0 ? 2.6 : 1.3;
+        ctx.shadowColor = primary;
+        ctx.shadowBlur = a.z > 0 ? 12 : 4;
+        ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+
+      // 3. Three Inclined Orbital Rings with Comet Trails
+      const orbits = [
+        { rx: 94 * scaleFactor, ry: 30 * scaleFactor, tilt: -0.45, speed: 2.1, color: primary },
+        { rx: 88 * scaleFactor, ry: 26 * scaleFactor, tilt: 0.55, speed: -1.7, color: secondary },
+        { rx: 98 * scaleFactor, ry: 20 * scaleFactor, tilt: 0.05, speed: 1.25, color: tertiary },
       ];
 
-      rings.forEach((ring, rIdx) => {
+      orbits.forEach((orb, idx) => {
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(ring.tilt);
+        ctx.rotate(orb.tilt);
 
-        // Ellipse path
         ctx.beginPath();
-        ctx.ellipse(0, 0, ring.rx, ring.ry, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `${ring.color}55`;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
+        ctx.ellipse(0, 0, orb.rx, orb.ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `${orb.color}55`;
+        ctx.lineWidth = 1.1;
         ctx.stroke();
-        ctx.setLineDash([]);
 
-        // Orbiting satellite node
-        const theta = t * ring.speed + rIdx * 2.1;
-        const sx = Math.cos(theta) * ring.rx;
-        const sy = Math.sin(theta) * ring.ry;
-
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = ring.color;
-        ctx.shadowColor = ring.color;
-        ctx.shadowBlur = 10;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
+        // Comet tail
+        const headTheta = t * orb.speed + idx * 2.1;
+        for (let k = 0; k < 8; k += 1) {
+          const th = headTheta - Math.sign(orb.speed) * k * 0.09;
+          const sx = Math.cos(th) * orb.rx;
+          const sy = Math.sin(th) * orb.ry;
+          ctx.beginPath();
+          ctx.arc(sx, sy, Math.max(1, 3.8 - k * 0.4), 0, Math.PI * 2);
+          ctx.fillStyle = k === 0 ? '#ffffff' : orb.color;
+          ctx.globalAlpha = 1 - k * 0.11;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
         ctx.restore();
       });
 
-      // Central Quantum Core Nucleus
-      const corePulse = 7 + Math.sin(t * 3) * 1.8;
-      const coreGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, corePulse * 2.4);
-      coreGrad.addColorStop(0, '#ffffff');
-      coreGrad.addColorStop(0.35, healthy ? '#22d3ee' : '#fb7185');
-      coreGrad.addColorStop(1, 'transparent');
-      ctx.fillStyle = coreGrad;
+      // Central Pulsing Nucleus
+      const nucR = (9 + Math.sin(t * 4) * 2.4) * scaleFactor;
+      const nuc = ctx.createRadialGradient(cx, cy, 1, cx, cy, nucR * 2.6);
+      nuc.addColorStop(0, '#ffffff');
+      nuc.addColorStop(0.3, primary);
+      nuc.addColorStop(1, 'transparent');
+      ctx.fillStyle = nuc;
       ctx.beginPath();
-      ctx.arc(cx, cy, corePulse * 2.4, 0, Math.PI * 2);
+      ctx.arc(cx, cy, nucR * 2.6, 0, Math.PI * 2);
       ctx.fill();
 
       animId = window.requestAnimationFrame(draw);
@@ -162,18 +209,18 @@ export default function QuantumTwinCore3D({
 
     animId = window.requestAnimationFrame(draw);
     return () => window.cancelAnimationFrame(animId);
-  }, [budgetUsedPct, savingsProgressPct, healthy]);
+  }, [budgetUsedPct, savingsProgressPct, healthy, size]);
 
   return (
     <div className="relative flex flex-col items-center justify-center shrink-0">
       <canvas
         ref={canvasRef}
-        className="w-[210px] h-[210px]"
-        aria-label="3D Holographic Financial Digital Twin Core"
+        style={{ width: `${size}px`, height: `${size}px` }}
+        aria-label="3D Quantum Hologram Reactor"
       />
-      <div className="mt-1 flex items-center gap-3 font-mono-tech text-[10px] uppercase tracking-widest text-cyan-300/85">
-        <span>Φ_CORE: 3D-TORUS</span>
-        <span className="text-emerald-300">SYNC: 60Hz</span>
+      <div className="mt-1 flex items-center gap-3 font-mono-tech text-[10px] uppercase tracking-widest text-cyan-300">
+        <span>TREFOIL_3D</span>
+        <span className="text-emerald-300 animate-pulse">● 60FPS</span>
       </div>
     </div>
   );

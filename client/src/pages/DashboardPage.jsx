@@ -28,6 +28,7 @@ import {
 } from 'recharts';
 import { api } from '../api/client.js';
 import HoloCard from '../components/HoloCard.jsx';
+import AnimatedNumber from '../components/sci/AnimatedNumber.jsx';
 import QuantumTwinCore3D from '../components/sci/QuantumTwinCore3D.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, formatShortDate } from '../utils/format.js';
@@ -297,7 +298,7 @@ export default function DashboardPage() {
               summary.availableBalance < 0 ? 'text-rose-400' : 'text-cyan-100'
             }`}
           >
-            {formatCurrency(summary.availableBalance)}
+            <AnimatedNumber value={summary.availableBalance} formatter={formatCurrency} />
           </p>
           <p className="mt-1 font-mono-tech text-[11px] text-slate-400">
             Open {formatCurrency(summary.openingBalance)} + Net
@@ -310,7 +311,7 @@ export default function DashboardPage() {
             <ArrowUpRight className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="mt-2 font-display text-2xl font-bold text-emerald-300">
-            {formatCurrency(summary.totalIncome)}
+            <AnimatedNumber value={summary.totalIncome} formatter={formatCurrency} />
           </p>
           <p className="mt-1 font-mono-tech text-[11px] text-slate-400">
             Month: {formatCurrency(summary.monthlyIncomeActual)}
@@ -323,7 +324,7 @@ export default function DashboardPage() {
             <ArrowDownRight className="w-4 h-4 text-rose-400" />
           </div>
           <p className="mt-2 font-display text-2xl font-bold text-rose-300">
-            {formatCurrency(summary.totalExpenses)}
+            <AnimatedNumber value={summary.totalExpenses} formatter={formatCurrency} />
           </p>
           <p className="mt-1 font-mono-tech text-[11px] text-slate-400">
             Month: {formatCurrency(summary.monthlyExpenses)}

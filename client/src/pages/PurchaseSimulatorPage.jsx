@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client.js';
 import HoloCard from '../components/HoloCard.jsx';
+import AnimatedNumber from '../components/sci/AnimatedNumber.jsx';
 import PurchasePhaseVectorCanvas from '../components/sci/PurchasePhaseVectorCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { EXPENSE_CATEGORIES, formatCurrency } from '../utils/format.js';
@@ -428,7 +429,10 @@ export default function PurchaseSimulatorPage() {
                         : 'text-cyan-200'
                     }`}
                   >
-                    {formatCurrency(evaluation.metrics.projectedBalance)}
+                    <AnimatedNumber
+                      value={evaluation.metrics.projectedBalance}
+                      formatter={formatCurrency}
+                    />
                   </p>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/65 border border-slate-800">

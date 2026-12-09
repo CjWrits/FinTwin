@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Cpu, ShieldCheck, Sparkles } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import HoloBackground from '../components/HoloBackground.jsx';
 import HoloCard from '../components/HoloCard.jsx';
+import QuantumTwinCore3D from '../components/sci/QuantumTwinCore3D.jsx';
 
 export default function AuthPage() {
   const { login, register, demoLogin } = useAuth();
@@ -62,20 +63,12 @@ export default function AuthPage() {
       <HoloBackground />
 
       <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md text-center animate-fade-up">
-        {/* Holographic 3D Vortex Core Emblem */}
-        <div
-          className="relative inline-flex items-center justify-center w-24 h-24 animate-holo-float"
-          style={{ perspective: '600px' }}
-        >
-          <span className="absolute inset-0 rounded-full border-2 border-cyan-400/75 animate-gyro-a shadow-[0_0_20px_rgba(34,211,238,0.4)]" />
-          <span className="absolute inset-1.5 rounded-full border-2 border-emerald-400/60 animate-gyro-b" />
-          <span className="absolute inset-2.5 rounded-full border border-dashed border-violet-400/60 animate-orbit-fast" />
-          <div className="w-12 h-12 rounded-full bg-cyan-500/20 border border-cyan-300/70 flex items-center justify-center shadow-[0_0_28px_rgba(34,211,238,0.55)] relative z-10">
-            <Cpu className="w-6 h-6 text-cyan-200 animate-pulse" />
-          </div>
+        {/* 3D Quantum Hologram Reactor Core */}
+        <div className="flex justify-center">
+          <QuantumTwinCore3D size={160} healthy />
         </div>
 
-        <h1 className="mt-4 font-display text-2xl font-bold tracking-wider text-cyan-100">
+        <h1 className="mt-2 font-display text-2xl font-bold tracking-wider text-cyan-100">
           FINTWIN <span className="text-emerald-400">//</span> DIGITAL TWIN
         </h1>
         <p className="mt-1.5 font-mono-tech text-xs uppercase tracking-widest text-cyan-400/80">
@@ -86,9 +79,9 @@ export default function AuthPage() {
       <div className="mt-8 relative z-10 sm:mx-auto sm:w-full sm:max-w-md animate-fade-up">
         <HoloCard sweep className="p-7">
           {/* Quick Demo Banner */}
-          <div className="mb-6 p-4 rounded-xl bg-gradient-to-br from-cyan-950/70 via-slate-900/80 to-blue-950/70 border border-cyan-400/35">
+          <div className="mb-6 p-4 rounded-xl bg-gradient-to-br from-cyan-950/70 via-slate-900/80 to-blue-950/70 border border-cyan-400/35 holo-laser-x">
             <div className="flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5 animate-pulse" />
+              <ShieldCheck className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5 animate-pulse" />
               <div className="flex-1">
                 <p className="font-display text-xs uppercase tracking-wider font-semibold text-cyan-200">
                   Instant Faculty Demo Neural Link
