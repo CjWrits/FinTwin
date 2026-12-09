@@ -132,6 +132,43 @@ export default function BudgetsPage() {
         </div>
       )}
 
+      {/* 24/7 Shield Harmonic Wave Monitor */}
+      <HoloCard className="p-4 overflow-hidden" accent="cyan">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-cyan-200">
+              24/7 Shield Harmonic Analyzer
+            </span>
+          </div>
+          <div className="flex-1 max-w-md h-8 overflow-hidden relative rounded-lg bg-slate-950/70 border border-cyan-500/20">
+            <svg
+              className="w-[200%] h-full animate-wave-shift"
+              viewBox="0 0 400 40"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0,20 Q25,4 50,20 T100,20 T150,20 T200,20 T250,20 T300,20 T350,20 T400,20"
+                fill="none"
+                stroke="#22d3ee"
+                strokeWidth="2"
+                style={{ filter: 'drop-shadow(0 0 5px #22d3ee)' }}
+              />
+              <path
+                d="M0,20 Q25,36 50,20 T100,20 T150,20 T200,20 T250,20 T300,20 T350,20 T400,20"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="1.5"
+                opacity="0.7"
+              />
+            </svg>
+          </div>
+          <span className="font-mono-tech text-[11px] text-emerald-300">
+            {budgets.length} Active Shields
+          </span>
+        </div>
+      </HoloCard>
+
       {/* Monthly Budget Summary */}
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -261,9 +298,16 @@ export default function BudgetsPage() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5">
-                    {/* Holographic Radial Shield Gauge */}
-                    <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
-                      <svg className="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
+                    {/* 24/7 Rotating Radar + Holographic Radial Shield Gauge */}
+                    <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                      <span
+                        className="absolute inset-0 rounded-full animate-radar-sweep opacity-45"
+                        style={{
+                          background: `conic-gradient(from 0deg, ${strokeColor} 0deg, transparent 70deg, transparent 360deg)`,
+                        }}
+                      />
+                      <span className="absolute inset-0.5 rounded-full border border-dashed border-cyan-400/40 animate-orbit-slow" />
+                      <svg className="w-14 h-14 -rotate-90 relative z-10" viewBox="0 0 60 60">
                         <circle
                           cx="30"
                           cy="30"

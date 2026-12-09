@@ -220,40 +220,57 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Holographic Core Telemetry Banner */}
-      <HoloCard sweep className="p-5 sm:p-6">
+      {/* Holographic Core Telemetry Banner with 24/7 3D Gyroscope */}
+      <HoloCard sweep className="p-5 sm:p-6 holo-laser-x">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Hologram Projection Orb */}
+          {/* 3D Gyroscope Hologram Projection Orb */}
           <div className="lg:col-span-4 flex items-center gap-5">
-            <div className="relative w-28 h-28 shrink-0 flex items-center justify-center animate-holo-float">
-              <svg className="w-28 h-28 -rotate-90" viewBox="0 0 120 120">
+            <div
+              className="relative w-32 h-32 shrink-0 flex items-center justify-center animate-holo-float"
+              style={{ perspective: '600px' }}
+            >
+              {/* Upward holographic projector light cone */}
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-2 w-24 h-24 rounded-full blur-xl opacity-45 bg-cyan-400/35 pointer-events-none"
+              />
+              {/* 3D tilted rotating gyro rings */}
+              <span className="absolute inset-0 rounded-full border-2 border-cyan-400/65 animate-gyro-a shadow-[0_0_14px_rgba(34,211,238,0.4)]" />
+              <span className="absolute inset-1 rounded-full border-2 border-emerald-400/55 animate-gyro-b" />
+              {/* Rotating radar sweep */}
+              <span
+                className="absolute inset-2 rounded-full animate-radar-sweep pointer-events-none"
+                style={{
+                  background:
+                    'conic-gradient(from 0deg, rgba(34,211,238,0.38) 0deg, transparent 55deg, transparent 360deg)',
+                }}
+              />
+              <svg className="w-28 h-28 -rotate-90 relative z-10" viewBox="0 0 120 120">
                 <circle
                   cx="60"
                   cy="60"
-                  r="52"
+                  r="48"
                   fill="none"
-                  stroke="rgba(34,211,238,0.14)"
+                  stroke="rgba(34,211,238,0.16)"
                   strokeWidth="6"
                 />
                 <circle
                   cx="60"
                   cy="60"
-                  r="52"
+                  r="48"
                   fill="none"
                   stroke="#22d3ee"
                   strokeWidth="6"
                   strokeLinecap="round"
-                  strokeDasharray={`${Math.round((Math.min(100, budgetUsedPct) / 100) * 326)} 326`}
-                  style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.75))' }}
+                  strokeDasharray={`${Math.round((Math.min(100, budgetUsedPct) / 100) * 301.6)} 301.6`}
+                  style={{ filter: 'drop-shadow(0 0 10px rgba(34,211,238,0.85))' }}
                 />
               </svg>
-              <span className="absolute inset-3 rounded-full border border-dashed border-emerald-400/50 animate-orbit-slow" />
-              <span className="absolute inset-5 rounded-full border border-violet-400/40 animate-orbit-reverse" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-display text-lg font-bold text-cyan-200">
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center">
+                <span className="font-display text-lg font-bold text-cyan-100">
                   {summary.hasBudgets ? `${budgetUsedPct}%` : 'LIVE'}
                 </span>
-                <span className="font-mono-tech text-[9px] uppercase tracking-widest text-slate-400">
+                <span className="font-mono-tech text-[9px] uppercase tracking-widest text-cyan-300">
                   {summary.hasBudgets ? 'Budget Load' : 'Active'}
                 </span>
               </div>

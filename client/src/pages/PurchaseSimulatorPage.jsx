@@ -317,14 +317,24 @@ export default function PurchaseSimulatorPage() {
         {/* Holographic Decision Output */}
         <div className="lg:col-span-7">
           {!evaluation ? (
-            <HoloCard sweep className="p-10 text-center space-y-4">
-              <div className="relative inline-flex items-center justify-center w-24 h-24 mx-auto animate-holo-float">
-                <span className="absolute inset-0 rounded-full border border-dashed border-cyan-400/60 animate-orbit-slow" />
-                <span className="absolute inset-3 rounded-full border border-violet-400/50 animate-orbit-reverse" />
-                <BrainCircuit className="w-9 h-9 text-cyan-300" />
+            <HoloCard sweep className="p-10 text-center space-y-5 holo-laser-x">
+              <div
+                className="relative inline-flex items-center justify-center w-32 h-32 mx-auto animate-holo-float"
+                style={{ perspective: '600px' }}
+              >
+                <span className="absolute inset-0 rounded-full border-2 border-cyan-400/70 animate-gyro-a shadow-[0_0_16px_rgba(34,211,238,0.4)]" />
+                <span className="absolute inset-2 rounded-full border-2 border-violet-400/60 animate-gyro-b" />
+                <span
+                  className="absolute inset-3 rounded-full animate-radar-sweep"
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, rgba(34,211,238,0.35) 0deg, transparent 65deg, transparent 360deg)',
+                  }}
+                />
+                <BrainCircuit className="w-10 h-10 text-cyan-200 relative z-10 animate-pulse" />
               </div>
               <p className="font-display text-sm uppercase tracking-wider text-cyan-100">
-                Oracle Standing By
+                Quantum Oracle Scanning Ready
               </p>
               <p className="text-xs text-slate-400 max-w-md mx-auto">
                 Submit a purchase proposal or select a simulation preset to project balance impact, category budget margins, and commitment safety.
@@ -334,22 +344,25 @@ export default function PurchaseSimulatorPage() {
             <HoloCard
               sweep
               accent={style.accent}
-              className="p-6 space-y-5 animate-fade-up"
+              className="p-6 space-y-5 animate-fade-up holo-laser-x"
             >
-              {/* Holographic Verdict Core */}
+              {/* Holographic 3D Gyroscope Verdict Core */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                  <div
+                    className="relative w-20 h-20 shrink-0 flex items-center justify-center animate-holo-float"
+                    style={{ perspective: '500px' }}
+                  >
                     <span
-                      className={`absolute inset-0 rounded-full border border-dashed ${style.ringOuter} animate-orbit-slow`}
+                      className={`absolute inset-0 rounded-full border-2 ${style.ringOuter} animate-gyro-a`}
                     />
                     <span
-                      className={`absolute inset-1.5 rounded-full border ${style.ringInner} animate-orbit-reverse`}
+                      className={`absolute inset-1.5 rounded-full border-2 ${style.ringInner} animate-gyro-b`}
                     />
                     <div
-                      className={`w-11 h-11 rounded-full border flex items-center justify-center ${style.orbGlow}`}
+                      className={`w-12 h-12 rounded-full border flex items-center justify-center relative z-10 ${style.orbGlow}`}
                     >
-                      <DecisionIcon className={`w-6 h-6 ${style.iconColor}`} />
+                      <DecisionIcon className={`w-6 h-6 ${style.iconColor} animate-pulse`} />
                     </div>
                   </div>
                   <div>

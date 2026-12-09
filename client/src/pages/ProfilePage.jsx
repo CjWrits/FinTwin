@@ -130,6 +130,39 @@ export default function ProfilePage() {
         </p>
       </div>
 
+      {/* 24/7 Neural Twin Synchronization Oscilloscope */}
+      <HoloCard className="p-4 overflow-hidden" accent="violet">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-violet-400" />
+            </span>
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-violet-200">
+              Twin Neural Pulse // {profile.user.name}
+            </span>
+          </div>
+          <div className="flex-1 max-w-md h-8 overflow-hidden rounded-lg bg-slate-950/75 border border-violet-500/25">
+            <svg
+              className="w-[200%] h-full animate-wave-shift"
+              viewBox="0 0 400 40"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0,20 L20,20 L28,6 L36,34 L44,12 L52,20 L100,20 L120,20 L128,6 L136,34 L144,12 L152,20 L200,20 L220,20 L228,6 L236,34 L244,12 L252,20 L300,20 L320,20 L328,6 L336,34 L344,12 L352,20 L400,20"
+                fill="none"
+                stroke="#a78bfa"
+                strokeWidth="2"
+                style={{ filter: 'drop-shadow(0 0 6px #a78bfa)' }}
+              />
+            </svg>
+          </div>
+          <span className="font-mono-tech text-[11px] text-cyan-300">
+            Baseline Linked
+          </span>
+        </div>
+      </HoloCard>
+
       {feedback && (
         <div
           className={`p-3.5 rounded-xl border text-sm ${

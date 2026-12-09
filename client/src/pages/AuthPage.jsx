@@ -62,12 +62,16 @@ export default function AuthPage() {
       <HoloBackground />
 
       <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md text-center animate-fade-up">
-        {/* Holographic Core Emblem */}
-        <div className="relative inline-flex items-center justify-center w-20 h-20 animate-holo-float">
-          <span className="absolute inset-0 rounded-full border-2 border-dashed border-cyan-400/70 animate-orbit-slow" />
-          <span className="absolute inset-2 rounded-full border border-emerald-400/50 animate-orbit-reverse" />
-          <div className="w-12 h-12 rounded-full bg-cyan-500/20 border border-cyan-300/70 flex items-center justify-center shadow-[0_0_28px_rgba(34,211,238,0.5)]">
-            <Cpu className="w-6 h-6 text-cyan-200" />
+        {/* Holographic 3D Vortex Core Emblem */}
+        <div
+          className="relative inline-flex items-center justify-center w-24 h-24 animate-holo-float"
+          style={{ perspective: '600px' }}
+        >
+          <span className="absolute inset-0 rounded-full border-2 border-cyan-400/75 animate-gyro-a shadow-[0_0_20px_rgba(34,211,238,0.4)]" />
+          <span className="absolute inset-1.5 rounded-full border-2 border-emerald-400/60 animate-gyro-b" />
+          <span className="absolute inset-2.5 rounded-full border border-dashed border-violet-400/60 animate-orbit-fast" />
+          <div className="w-12 h-12 rounded-full bg-cyan-500/20 border border-cyan-300/70 flex items-center justify-center shadow-[0_0_28px_rgba(34,211,238,0.55)] relative z-10">
+            <Cpu className="w-6 h-6 text-cyan-200 animate-pulse" />
           </div>
         </div>
 

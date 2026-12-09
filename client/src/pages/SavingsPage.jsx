@@ -266,11 +266,30 @@ export default function SavingsPage() {
                 interactive
                 sweep
                 accent="emerald"
-                className="p-5 space-y-4"
+                className="p-5 space-y-4 overflow-hidden"
               >
-                <div className="flex items-start justify-between gap-3">
+                {/* 24/7 Rising Energy Particles inside Vault */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 overflow-hidden opacity-45">
+                  {[12, 32, 54, 76, 90].map((leftPct, pIdx) => (
+                    <span
+                      key={pIdx}
+                      className="absolute bottom-0 w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_#34d399]"
+                      style={{
+                        left: `${leftPct}%`,
+                        animation: `riseParticle ${2.8 + pIdx * 0.6}s linear ${pIdx * 0.4}s infinite`,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-start justify-between gap-3 relative z-10">
                   <div className="flex items-center gap-3.5">
-                    <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                    <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                      {/* Orbiting Satellite Dot */}
+                      <span className="absolute inset-0 rounded-full animate-orbit-fast pointer-events-none">
+                        <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-cyan-300 shadow-[0_0_8px_#22d3ee]" />
+                      </span>
+                      <span className="absolute inset-1 rounded-full border border-dashed border-emerald-400/40 animate-orbit-reverse" />
                       <svg className="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
                         <circle
                           cx="30"
