@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pencil, PiggyBank, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api/client.js';
+import HoloCard from '../components/HoloCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, formatShortDate, toInputDate } from '../utils/format.js';
 
@@ -37,7 +38,7 @@ export default function SavingsPage() {
       });
       setProfile(data.profile);
       setForm({ title: '', targetAmount: '', initialAmount: '', targetDate: '', notes: '' });
-      setFeedback({ type: 'success', message: 'Savings goal created.' });
+      setFeedback({ type: 'success', message: 'Orbital savings vault initialized.' });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
     } finally {
@@ -64,7 +65,7 @@ export default function SavingsPage() {
       setContribByGoal((prev) => ({ ...prev, [goalId]: { amount: '', note: '' } }));
       setFeedback({
         type: 'success',
-        message: 'Contribution recorded (protected against duplicate counting).',
+        message: 'Contribution injected into vault (idempotent guard active).',
       });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -84,7 +85,7 @@ export default function SavingsPage() {
       });
       setProfile(data.profile);
       setEditingGoalId(null);
-      setFeedback({ type: 'success', message: 'Savings goal updated.' });
+      setFeedback({ type: 'success', message: 'Savings vault parameters updated.' });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
     } finally {
@@ -97,7 +98,7 @@ export default function SavingsPage() {
     try {
       const data = await api.deleteSavingsGoal(goalId);
       setProfile(data.profile);
-      setFeedback({ type: 'success', message: 'Savings goal deleted.' });
+      setFeedback({ type: 'success', message: 'Savings vault decommissioned.' });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
     }
@@ -106,9 +107,14 @@ export default function SavingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Savings Goals</h1>
-        <p className="text-sm text-slate-600 mt-0.5">
-          Track target goals, record idempotent contributions, and feed savings awareness into purchase evaluations.
+        <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-emerald-400">
+          Capital Reserves
+        </p>
+        <h1 className="font-display text-2xl font-bold text-slate-50 tracking-wide mt-0.5">
+          Orbital Savings Vaults
+        </h1>
+        <p className="text-sm text-slate-400 mt-0.5">
+          Track target goals, record idempotent contributions, and feed savings awareness into Purchase Oracle evaluations.
         </p>
       </div>
 
@@ -116,8 +122,8 @@ export default function SavingsPage() {
         <div
           className={`p-3.5 rounded-xl border text-sm ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-700'
+              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
+              : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
           }`}
         >
           {feedback.message}
@@ -125,145 +131,177 @@ export default function SavingsPage() {
       )}
 
       {/* Overall Savings Banner */}
-      <div className="bg-white p-5 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+      <HoloCard sweep accent="emerald" className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
         <div>
-          <p className="text-xs font-medium text-slate-500 uppercase">Total Current Savings</p>
-          <p className="text-2xl font-bold text-emerald-700 mt-1">
+          <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
+            Total Current Savings
+          </p>
+          <p className="font-display text-2xl font-bold text-emerald-300 mt-1">
             {formatCurrency(summary.totalSaved)}
           </p>
         </div>
         <div>
-          <p className="text-xs font-medium text-slate-500 uppercase">Combined Savings Target</p>
-          <p className="text-2xl font-bold text-slate-900 mt-1">
+          <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
+            Combined Vault Target
+          </p>
+          <p className="font-display text-2xl font-bold text-slate-100 mt-1">
             {formatCurrency(summary.totalSavingsTarget)}
           </p>
         </div>
         <div>
-          <div className="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
-            <span>Overall Progress</span>
-            <span>{summary.savingsProgressPct}%</span>
+          <div className="flex items-center justify-between font-mono-tech text-xs text-slate-300 mb-1.5">
+            <span>Overall Trajectory</span>
+            <span className="text-emerald-300 font-bold">{summary.savingsProgressPct}%</span>
           </div>
-          <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+          <div className="h-2.5 w-full bg-slate-950 rounded-full overflow-hidden border border-emerald-500/20">
             <div
-              className="h-full bg-emerald-600 rounded-full transition-all"
+              className="h-full energy-bar-emerald rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, summary.savingsProgressPct)}%` }}
             />
           </div>
         </div>
-      </div>
+      </HoloCard>
 
       {/* Create Goal Form */}
-      <form
-        onSubmit={handleCreateGoal}
-        className="bg-white p-5 rounded-xl border border-slate-200 space-y-4"
-      >
-        <h2 className="text-base font-semibold text-slate-900">Create New Savings Goal</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Goal Title
-            </label>
-            <input
-              type="text"
-              required
-              minLength={2}
-              value={form.title}
-              onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="e.g., Emergency Fund"
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-            />
+      <HoloCard className="p-5">
+        <form onSubmit={handleCreateGoal} className="space-y-4">
+          <h2 className="font-display text-sm uppercase tracking-wider font-semibold text-cyan-100">
+            Initialize New Savings Vault
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
+                Goal Title
+              </label>
+              <input
+                type="text"
+                required
+                minLength={2}
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                placeholder="e.g., Emergency Fund"
+                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+              />
+            </div>
+            <div>
+              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
+                Target Amount (₹)
+              </label>
+              <input
+                type="number"
+                required
+                min="0"
+                step="0.01"
+                value={form.targetAmount}
+                onChange={(e) => setForm({ ...form, targetAmount: e.target.value })}
+                placeholder="50000"
+                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+              />
+            </div>
+            <div>
+              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
+                Initial Deposit (₹)
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={form.initialAmount}
+                onChange={(e) => setForm({ ...form, initialAmount: e.target.value })}
+                placeholder="0"
+                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+              />
+            </div>
+            <div>
+              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
+                Target Date
+              </label>
+              <input
+                type="date"
+                value={form.targetDate}
+                min={toInputDate()}
+                onChange={(e) => setForm({ ...form, targetDate: e.target.value })}
+                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+              />
+            </div>
+            <div>
+              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
+                Notes
+              </label>
+              <input
+                type="text"
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                placeholder="Optional note"
+                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Target Amount (₹)
-            </label>
-            <input
-              type="number"
-              required
-              min="0"
-              step="0.01"
-              value={form.targetAmount}
-              onChange={(e) => setForm({ ...form, targetAmount: e.target.value })}
-              placeholder="50000"
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-            />
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="cyber-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold disabled:opacity-60"
+            >
+              <Plus className="w-4 h-4" />
+              Create Goal
+            </button>
           </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Initial Savings (₹)
-            </label>
-            <input
-              type="number"
-              min="0"
-              step="0.01"
-              value={form.initialAmount}
-              onChange={(e) => setForm({ ...form, initialAmount: e.target.value })}
-              placeholder="0"
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Target Date (Optional)
-            </label>
-            <input
-              type="date"
-              value={form.targetDate}
-              min={toInputDate()}
-              onChange={(e) => setForm({ ...form, targetDate: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-600 mb-1">
-              Notes
-            </label>
-            <input
-              type="text"
-              value={form.notes}
-              onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              placeholder="Optional note"
-              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-            />
-          </div>
-        </div>
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={submitting}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60"
-          >
-            <Plus className="w-4 h-4" />
-            Create Goal
-          </button>
-        </div>
-      </form>
+        </form>
+      </HoloCard>
 
       {/* Goals List */}
       {savingsGoals.length === 0 ? (
-        <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-500">
-          No savings goals created yet. Add your first goal above.
-        </div>
+        <HoloCard className="p-8 text-center text-sm text-slate-400">
+          No savings vaults created yet. Initialize your first vault above.
+        </HoloCard>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {savingsGoals.map((goal) => {
             const draft = contribByGoal[goal.id] || { amount: '', note: '' };
+            const dash = Math.round((Math.min(100, goal.progressPct) / 100) * 150.8);
             return (
-              <div
+              <HoloCard
                 key={goal.id}
-                className="bg-white p-5 rounded-xl border border-slate-200 space-y-4"
+                interactive
+                sweep
+                accent="emerald"
+                className="p-5 space-y-4"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                      <PiggyBank className="w-5 h-5" />
+                  <div className="flex items-center gap-3.5">
+                    <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                      <svg className="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
+                        <circle
+                          cx="30"
+                          cy="30"
+                          r="24"
+                          fill="none"
+                          stroke="rgba(16,185,129,0.16)"
+                          strokeWidth="4.5"
+                        />
+                        <circle
+                          cx="30"
+                          cy="30"
+                          r="24"
+                          fill="none"
+                          stroke="#34d399"
+                          strokeWidth="4.5"
+                          strokeLinecap="round"
+                          strokeDasharray={`${dash} 150.8`}
+                          style={{ filter: 'drop-shadow(0 0 6px rgba(52,211,153,0.75))' }}
+                        />
+                      </svg>
+                      <PiggyBank className="w-5 h-5 text-emerald-300 absolute" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900">{goal.title}</h3>
-                      <p className="text-xs text-slate-500">
+                      <h3 className="font-display text-base font-semibold text-white">
+                        {goal.title}
+                      </h3>
+                      <p className="font-mono-tech text-xs text-slate-400 mt-0.5">
                         {goal.targetDate
-                          ? `Target Date: ${formatShortDate(goal.targetDate)}`
-                          : 'No target date'}
+                          ? `Target: ${formatShortDate(goal.targetDate)}`
+                          : 'Open horizon'}
                         {goal.notes ? ` • ${goal.notes}` : ''}
                       </p>
                     </div>
@@ -279,7 +317,7 @@ export default function SavingsPage() {
                           notes: goal.notes || '',
                         });
                       }}
-                      className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-md"
+                      className="p-1.5 text-slate-400 hover:text-cyan-300 hover:bg-cyan-500/10 rounded-lg"
                       title="Edit goal"
                     >
                       <Pencil className="w-4 h-4" />
@@ -287,7 +325,7 @@ export default function SavingsPage() {
                     <button
                       type="button"
                       onClick={() => handleDelete(goal.id)}
-                      className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-md"
+                      className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg"
                       title="Delete goal"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -296,7 +334,7 @@ export default function SavingsPage() {
                 </div>
 
                 {editingGoalId === goal.id && (
-                  <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                  <div className="p-3 rounded-xl bg-slate-950/80 border border-cyan-500/25 space-y-2">
                     <div className="grid grid-cols-2 gap-2">
                       <input
                         type="text"
@@ -304,7 +342,7 @@ export default function SavingsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, title: e.target.value })
                         }
-                        className="px-2.5 py-1.5 rounded-md border border-slate-300 text-sm bg-white"
+                        className="px-2.5 py-1.5 rounded-lg holo-input text-sm"
                       />
                       <input
                         type="number"
@@ -314,7 +352,7 @@ export default function SavingsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, targetAmount: e.target.value })
                         }
-                        className="px-2.5 py-1.5 rounded-md border border-slate-300 text-sm bg-white"
+                        className="px-2.5 py-1.5 rounded-lg holo-input text-sm"
                       />
                     </div>
                     <input
@@ -324,20 +362,20 @@ export default function SavingsPage() {
                         setEditForm({ ...editForm, notes: e.target.value })
                       }
                       placeholder="Notes"
-                      className="w-full px-2.5 py-1.5 rounded-md border border-slate-300 text-sm bg-white"
+                      className="w-full px-2.5 py-1.5 rounded-lg holo-input text-sm"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditingGoalId(null)}
-                        className="px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-200 rounded"
+                        className="px-2.5 py-1 text-xs text-slate-400 hover:bg-slate-800 rounded"
                       >
                         Cancel
                       </button>
                       <button
                         type="button"
                         onClick={() => handleSaveEdit(goal.id)}
-                        className="px-3 py-1 text-xs font-semibold bg-blue-600 text-white rounded hover:bg-blue-700"
+                        className="px-3 py-1 text-xs font-semibold bg-cyan-500 text-slate-950 rounded hover:bg-cyan-400"
                       >
                         Save Changes
                       </button>
@@ -346,27 +384,25 @@ export default function SavingsPage() {
                 )}
 
                 <div>
-                  <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-slate-600">
+                  <div className="flex items-center justify-between font-mono-tech text-xs mb-1.5">
+                    <span className="text-slate-300">
                       Saved{' '}
-                      <strong className="text-slate-900">
+                      <strong className="text-emerald-300">
                         {formatCurrency(goal.currentAmount)}
                       </strong>{' '}
-                      of {formatCurrency(goal.targetAmount)}
+                      / {formatCurrency(goal.targetAmount)}
                     </span>
-                    <span className="font-semibold text-emerald-700">
-                      {goal.progressPct}%
-                    </span>
+                    <span className="font-bold text-emerald-300">{goal.progressPct}%</span>
                   </div>
-                  <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div className="h-2.5 w-full bg-slate-950 rounded-full overflow-hidden border border-emerald-500/20">
                     <div
-                      className="h-full bg-emerald-600 rounded-full transition-all"
+                      className="h-full energy-bar-emerald rounded-full transition-all duration-500"
                       style={{ width: `${Math.min(100, goal.progressPct)}%` }}
                     />
                   </div>
-                  <p className="text-xs text-slate-500 mt-1.5">
-                    Remaining to target:{' '}
-                    <span className="font-medium text-slate-800">
+                  <p className="font-mono-tech text-xs text-slate-400 mt-1.5">
+                    Remaining:{' '}
+                    <span className="text-slate-200 font-semibold">
                       {formatCurrency(goal.remainingAmount)}
                     </span>
                   </p>
@@ -375,7 +411,7 @@ export default function SavingsPage() {
                 {/* Add contribution */}
                 <form
                   onSubmit={(e) => handleContribute(e, goal.id)}
-                  className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2"
+                  className="pt-3 border-t border-cyan-500/15 flex flex-col sm:flex-row gap-2"
                 >
                   <input
                     type="number"
@@ -389,8 +425,8 @@ export default function SavingsPage() {
                         [goal.id]: { ...draft, amount: e.target.value },
                       }))
                     }
-                    placeholder="Contribution (₹)"
-                    className="w-full sm:w-36 px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
+                    placeholder="Amount (₹)"
+                    className="w-full sm:w-36 px-3 py-1.5 rounded-lg holo-input text-sm"
                   />
                   <input
                     type="text"
@@ -402,32 +438,32 @@ export default function SavingsPage() {
                       }))
                     }
                     placeholder="Note (optional)"
-                    className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
+                    className="flex-1 px-3 py-1.5 rounded-lg holo-input text-sm"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 disabled:opacity-60"
+                    className="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 disabled:opacity-60"
                   >
                     + Contribute
                   </button>
                 </form>
 
                 {goal.contributions && goal.contributions.length > 0 && (
-                  <div className="pt-2 border-t border-slate-100">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5">
-                      Recent Contributions
+                  <div className="pt-2 border-t border-cyan-500/15">
+                    <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-1.5">
+                      Recent Deposits
                     </p>
-                    <ul className="space-y-1 max-h-28 overflow-y-auto text-xs">
+                    <ul className="space-y-1 max-h-28 overflow-y-auto text-xs font-mono-tech">
                       {goal.contributions.slice(0, 5).map((c) => (
                         <li
                           key={c.id}
-                          className="flex items-center justify-between text-slate-600"
+                          className="flex items-center justify-between text-slate-400"
                         >
                           <span className="truncate pr-2">
                             {formatShortDate(c.date)} — {c.note}
                           </span>
-                          <span className="font-semibold text-emerald-700 shrink-0">
+                          <span className="font-semibold text-emerald-300 shrink-0">
                             +{formatCurrency(c.amount)}
                           </span>
                         </li>
@@ -435,7 +471,7 @@ export default function SavingsPage() {
                     </ul>
                   </div>
                 )}
-              </div>
+              </HoloCard>
             );
           })}
         </div>

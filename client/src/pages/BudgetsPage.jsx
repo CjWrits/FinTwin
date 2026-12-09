@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api/client.js';
+import HoloCard from '../components/HoloCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   EXPENSE_CATEGORIES,
@@ -55,7 +56,7 @@ export default function BudgetsPage() {
       setLimit('');
       setFeedback({
         type: 'success',
-        message: `Saved ${category} budget for ${month}.`,
+        message: `Calibrated ${category} budget shield for ${month}.`,
       });
       await loadBudgets(month);
     } catch (err) {
@@ -73,7 +74,7 @@ export default function BudgetsPage() {
         setProfile(data.profile);
       }
       setEditingId(null);
-      setFeedback({ type: 'success', message: 'Budget limit updated.' });
+      setFeedback({ type: 'success', message: 'Budget limit recalibrated.' });
       await loadBudgets(month);
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -87,7 +88,7 @@ export default function BudgetsPage() {
       if (month === getCurrentMonth()) {
         setProfile(data.profile);
       }
-      setFeedback({ type: 'success', message: 'Budget deleted.' });
+      setFeedback({ type: 'success', message: 'Budget shield removed.' });
       await loadBudgets(month);
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -98,18 +99,23 @@ export default function BudgetsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Budget Management</h1>
-          <p className="text-sm text-slate-600 mt-0.5">
-            Set monthly category spending limits and monitor real-time utilization.
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cyan-400">
+            Allocation Shields // {month}
+          </p>
+          <h1 className="font-display text-2xl font-bold text-slate-50 tracking-wide mt-0.5">
+            Holographic Budget Matrix
+          </h1>
+          <p className="text-sm text-slate-400 mt-0.5">
+            Calibrate monthly category limits with real-time energy shield diagnostics.
           </p>
         </div>
-        <div>
-          <label className="text-xs font-medium text-slate-600 mr-2">Month:</label>
+        <div className="flex items-center gap-2">
+          <label className="font-mono-tech text-xs uppercase text-cyan-300">Cycle:</label>
           <input
             type="month"
             value={month}
             onChange={(e) => setMonth(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+            className="px-3 py-2 rounded-xl holo-input text-sm"
           />
         </div>
       </div>
@@ -118,8 +124,8 @@ export default function BudgetsPage() {
         <div
           className={`p-3.5 rounded-xl border text-sm ${
             feedback.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-rose-50 border-rose-200 text-rose-700'
+              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
+              : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
           }`}
         >
           {feedback.message}
@@ -129,133 +135,185 @@ export default function BudgetsPage() {
       {/* Monthly Budget Summary */}
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <p className="text-xs font-medium text-slate-500 uppercase">
+          <HoloCard className="p-4" accent="cyan">
+            <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
               Total Allocated ({month})
             </p>
-            <p className="text-xl font-bold text-slate-900 mt-1">
+            <p className="font-display text-xl font-bold text-cyan-200 mt-1">
               {formatCurrency(summary.totalAllocatedBudget)}
             </p>
-          </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <p className="text-xs font-medium text-slate-500 uppercase">
+          </HoloCard>
+          <HoloCard className="p-4" accent="rose">
+            <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
               Monthly Expenses ({month})
             </p>
-            <p className="text-xl font-bold text-rose-700 mt-1">
+            <p className="font-display text-xl font-bold text-rose-300 mt-1">
               {formatCurrency(summary.monthlyExpenses)}
             </p>
-          </div>
-          <div className="bg-white p-4 rounded-xl border border-slate-200">
-            <p className="text-xs font-medium text-slate-500 uppercase">
+          </HoloCard>
+          <HoloCard
+            className="p-4"
+            accent={summary.remainingMonthlyBudget < 0 ? 'rose' : 'emerald'}
+          >
+            <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
               Remaining Monthly Budget
             </p>
             <p
-              className={`text-xl font-bold mt-1 ${
+              className={`font-display text-xl font-bold mt-1 ${
                 summary.remainingMonthlyBudget < 0
-                  ? 'text-rose-600'
-                  : 'text-emerald-700'
+                  ? 'text-rose-400'
+                  : 'text-emerald-300'
               }`}
             >
               {formatCurrency(summary.remainingMonthlyBudget)}
             </p>
-          </div>
+          </HoloCard>
         </div>
       )}
 
       {/* Create / Upsert Budget Form */}
-      <form
-        onSubmit={handleSaveBudget}
-        className="bg-white p-5 rounded-xl border border-slate-200 flex flex-col sm:flex-row gap-3 sm:items-end"
-      >
-        <div className="flex-1">
-          <label className="block text-xs font-medium text-slate-600 mb-1">
-            Expense Category
-          </label>
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
-          >
-            {EXPENSE_CATEGORIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex-1">
-          <label className="block text-xs font-medium text-slate-600 mb-1">
-            Monthly Limit (₹)
-          </label>
-          <input
-            type="number"
-            required
-            min="0"
-            step="0.01"
-            value={limit}
-            onChange={(e) => setLimit(e.target.value)}
-            placeholder="e.g., 5000"
-            className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60"
+      <HoloCard className="p-5">
+        <form
+          onSubmit={handleSaveBudget}
+          className="flex flex-col sm:flex-row gap-3 sm:items-end"
         >
-          <Plus className="w-4 h-4" />
-          {saving ? 'Saving...' : 'Set Category Budget'}
-        </button>
-      </form>
+          <div className="flex-1">
+            <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
+              Expense Sector
+            </label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full px-3 py-2.5 rounded-xl holo-input text-sm"
+            >
+              {EXPENSE_CATEGORIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex-1">
+            <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
+              Monthly Limit (₹)
+            </label>
+            <input
+              type="number"
+              required
+              min="0"
+              step="0.01"
+              value={limit}
+              onChange={(e) => setLimit(e.target.value)}
+              placeholder="e.g., 5000"
+              className="w-full px-3 py-2.5 rounded-xl holo-input text-sm"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={saving}
+            className="cyber-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60"
+          >
+            <Plus className="w-4 h-4" />
+            {saving ? 'Calibrating...' : 'Set Category Budget'}
+          </button>
+        </form>
+      </HoloCard>
 
-      {/* Budget Cards */}
+      {/* Budget Hologram Cards */}
       {loading ? (
-        <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-500">
-          Loading budgets...
-        </div>
+        <HoloCard className="p-8 text-center text-sm font-mono-tech text-cyan-300">
+          [ LOADING HOLOGRAPHIC BUDGET MATRIX... ]
+        </HoloCard>
       ) : budgets.length === 0 ? (
-        <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-500">
-          No category budgets configured for {month}. Use the form above to add one.
-        </div>
+        <HoloCard className="p-8 text-center text-sm text-slate-400">
+          No category budgets configured for {month}. Use the calibrator above to add one.
+        </HoloCard>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {budgets.map((b) => {
-            const barColor =
+            const accent =
               b.status === 'exceeded'
-                ? 'bg-rose-600'
+                ? 'rose'
                 : b.status === 'warning'
-                  ? 'bg-amber-500'
-                  : 'bg-emerald-600';
+                  ? 'amber'
+                  : 'emerald';
+            const barCls =
+              b.status === 'exceeded'
+                ? 'energy-bar-rose'
+                : b.status === 'warning'
+                  ? 'energy-bar-amber'
+                  : 'energy-bar-emerald';
+            const strokeColor =
+              b.status === 'exceeded'
+                ? '#fb7185'
+                : b.status === 'warning'
+                  ? '#fbbf24'
+                  : '#34d399';
+            const dashOffset = Math.round((Math.min(100, b.utilizationPct) / 100) * 150.8);
 
             return (
-              <div
+              <HoloCard
                 key={b.id}
-                className="bg-white p-5 rounded-xl border border-slate-200 space-y-3"
+                interactive
+                sweep
+                accent={accent}
+                className="p-5 space-y-3.5"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-semibold text-slate-900">{b.category}</h3>
-                      {b.status === 'exceeded' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700">
-                          <AlertTriangle className="w-3 h-3" /> Exceeded
-                        </span>
-                      )}
-                      {b.status === 'warning' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">
-                          <AlertTriangle className="w-3 h-3" /> Approaching Limit
-                        </span>
-                      )}
-                      {b.status === 'ok' && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
-                          <CheckCircle2 className="w-3 h-3" /> Healthy
-                        </span>
-                      )}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    {/* Holographic Radial Shield Gauge */}
+                    <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                      <svg className="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
+                        <circle
+                          cx="30"
+                          cy="30"
+                          r="24"
+                          fill="none"
+                          stroke="rgba(148,163,184,0.16)"
+                          strokeWidth="4.5"
+                        />
+                        <circle
+                          cx="30"
+                          cy="30"
+                          r="24"
+                          fill="none"
+                          stroke={strokeColor}
+                          strokeWidth="4.5"
+                          strokeLinecap="round"
+                          strokeDasharray={`${dashOffset} 150.8`}
+                          style={{ filter: `drop-shadow(0 0 6px ${strokeColor})` }}
+                        />
+                      </svg>
+                      <span className="absolute font-mono-tech text-[10px] font-bold text-slate-100">
+                        {Math.round(b.utilizationPct)}%
+                      </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Spent {formatCurrency(b.spentAmount)} of{' '}
-                      {formatCurrency(b.limitAmount)} ({b.utilizationPct}%)
-                    </p>
+
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-display text-base font-semibold text-white">
+                          {b.category}
+                        </h3>
+                        {b.status === 'exceeded' && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-tech uppercase bg-rose-500/20 text-rose-300 border border-rose-400/40 animate-pulse">
+                            <AlertTriangle className="w-3 h-3" /> Breach
+                          </span>
+                        )}
+                        {b.status === 'warning' && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-tech uppercase bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                            <AlertTriangle className="w-3 h-3" /> Near Limit
+                          </span>
+                        )}
+                        {b.status === 'ok' && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono-tech uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                            <CheckCircle2 className="w-3 h-3" /> Nominal
+                          </span>
+                        )}
+                      </div>
+                      <p className="font-mono-tech text-xs text-slate-400 mt-1">
+                        {formatCurrency(b.spentAmount)} / {formatCurrency(b.limitAmount)}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-1">
@@ -265,7 +323,7 @@ export default function BudgetsPage() {
                         setEditingId(b.id);
                         setEditLimit(String(b.limitAmount));
                       }}
-                      className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-md"
+                      className="p-1.5 text-slate-400 hover:text-cyan-300 hover:bg-cyan-500/10 rounded-lg"
                       title="Edit limit"
                     >
                       <Pencil className="w-4 h-4" />
@@ -273,7 +331,7 @@ export default function BudgetsPage() {
                     <button
                       type="button"
                       onClick={() => handleDelete(b.id)}
-                      className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-md"
+                      className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg"
                       title="Delete budget"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -281,18 +339,18 @@ export default function BudgetsPage() {
                   </div>
                 </div>
 
-                <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-2.5 w-full bg-slate-950 rounded-full overflow-hidden border border-slate-800">
                   <div
-                    className={`h-full rounded-full transition-all ${barColor}`}
+                    className={`h-full rounded-full transition-all duration-500 ${barCls}`}
                     style={{ width: `${Math.min(100, b.utilizationPct)}%` }}
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-500">Remaining Category Budget:</span>
+                <div className="flex items-center justify-between text-xs font-mono-tech">
+                  <span className="text-slate-400">Remaining Allocation:</span>
                   <span
                     className={`font-semibold ${
-                      b.remainingAmount < 0 ? 'text-rose-600' : 'text-slate-900'
+                      b.remainingAmount < 0 ? 'text-rose-400' : 'text-cyan-200'
                     }`}
                   >
                     {formatCurrency(b.remainingAmount)}
@@ -300,32 +358,32 @@ export default function BudgetsPage() {
                 </div>
 
                 {editingId === b.id && (
-                  <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
+                  <div className="pt-3 border-t border-cyan-500/20 flex items-center gap-2">
                     <input
                       type="number"
                       min="0"
                       step="0.01"
                       value={editLimit}
                       onChange={(e) => setEditLimit(e.target.value)}
-                      className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
+                      className="flex-1 px-3 py-1.5 rounded-lg holo-input text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => handleUpdateLimit(b.id)}
-                      className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700"
+                      className="px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 text-xs font-bold hover:bg-cyan-400"
                     >
                       Save
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingId(null)}
-                      className="px-2.5 py-1.5 rounded-lg text-xs text-slate-600 hover:bg-slate-100"
+                      className="px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:bg-slate-800"
                     >
                       Cancel
                     </button>
                   </div>
                 )}
-              </div>
+              </HoloCard>
             );
           })}
         </div>
