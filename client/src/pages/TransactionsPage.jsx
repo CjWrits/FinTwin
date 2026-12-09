@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { api } from '../api/client.js';
-import HoloCard from '../components/HoloCard.jsx';
-import LedgerPacketMatrixCanvas from '../components/sci/LedgerPacketMatrixCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   EXPENSE_CATEGORIES,
@@ -75,12 +73,12 @@ export default function TransactionsPage() {
       if (editingId) {
         const data = await api.updateTransaction(editingId, payload);
         setProfile(data.profile);
-        setFeedback({ type: 'success', message: 'Ledger record updated and Digital Twin recalculated.' });
+        setFeedback({ type: 'success', message: 'Transaction updated and financial profile recalculated.' });
         setEditingId(null);
       } else {
         const data = await api.createTransaction(payload);
         setProfile(data.profile);
-        setFeedback({ type: 'success', message: 'Ledger record committed and Digital Twin synced.' });
+        setFeedback({ type: 'success', message: 'Transaction added and financial profile updated.' });
       }
       setForm({ ...EMPTY_FORM, type: form.type, category: categoriesForForm[0] });
       await loadTransactions();
@@ -113,7 +111,7 @@ export default function TransactionsPage() {
     try {
       const data = await api.deleteTransaction(id);
       setProfile(data.profile);
-      setFeedback({ type: 'success', message: 'Ledger entry purged and balances recalculated.' });
+      setFeedback({ type: 'success', message: 'Transaction deleted and balances updated.' });
       if (editingId === id) cancelEdit();
       await loadTransactions();
     } catch (err) {
@@ -128,164 +126,155 @@ export default function TransactionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cyan-400">
-          Immutable Financial Log
-        </p>
-        <h1 className="font-display text-2xl font-bold text-slate-50 tracking-wide mt-0.5">
-          Ledger Stream
-        </h1>
-        <p className="text-sm text-slate-400 mt-0.5">
-          Add, edit, search, and filter income or expense events. Every mutation updates your Digital Twin.
+        <h1 className="text-2xl font-bold text-slate-900">Transaction Management</h1>
+        <p className="text-sm text-slate-600 mt-0.5">
+          Add, edit, search, and filter income or expense entries. Every change recalculates your Financial Digital Twin.
         </p>
       </div>
-
-      {/* 24/7 Scientific Telemetry Packet Conduit */}
-      <HoloCard className="p-3.5" accent="cyan">
-        <LedgerPacketMatrixCanvas transactionCount={transactions.length} />
-      </HoloCard>
 
       {feedback && (
         <div
           className={`p-3.5 rounded-xl border text-sm ${
             feedback.type === 'success'
-              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
-              : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border-rose-200 text-rose-700'
           }`}
         >
           {feedback.message}
         </div>
       )}
 
-      {/* Add / Edit Form */}
-      <HoloCard className="p-5">
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-sm uppercase tracking-wider font-semibold text-cyan-100">
-              {editingId ? 'Modify Ledger Entry' : 'Record New Transaction'}
-            </h2>
-            {editingId && (
-              <button
-                type="button"
-                onClick={cancelEdit}
-                className="inline-flex items-center gap-1 text-xs font-mono-tech text-slate-400 hover:text-cyan-200"
-              >
-                <X className="w-4 h-4" />
-                Cancel Edit
-              </button>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
-                Type
-              </label>
-              <select
-                value={form.type}
-                onChange={(e) => handleTypeChange(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
-              >
-                <option value="expense">Expense</option>
-                <option value="income">Income</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
-                Sector
-              </label>
-              <select
-                value={form.category}
-                onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
-              >
-                {categoriesForForm.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
-                Amount (₹)
-              </label>
-              <input
-                type="number"
-                required
-                min="0.01"
-                step="0.01"
-                value={form.amount}
-                onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                placeholder="0.00"
-                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
-                Date
-              </label>
-              <input
-                type="date"
-                required
-                value={form.date}
-                onChange={(e) => setForm({ ...form, date: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block font-mono-tech text-[11px] uppercase text-cyan-300/80 mb-1">
-                Description
-              </label>
-              <input
-                type="text"
-                maxLength={240}
-                value={form.description}
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
-                placeholder="e.g., Groceries"
-                className="w-full px-3 py-2 rounded-xl holo-input text-sm"
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-end">
+      {/* Add / Edit Transaction Form */}
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-5 rounded-xl border border-slate-200 space-y-4"
+      >
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-semibold text-slate-900">
+            {editingId ? 'Edit Transaction' : 'Record New Transaction'}
+          </h2>
+          {editingId && (
             <button
-              type="submit"
-              disabled={submitting}
-              className="cyber-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold disabled:opacity-60"
+              type="button"
+              onClick={cancelEdit}
+              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800"
             >
-              <Plus className="w-4 h-4" />
-              {submitting
-                ? 'Syncing...'
-                : editingId
-                  ? 'Update Transaction'
-                  : 'Add Transaction'}
+              <X className="w-4 h-4" />
+              Cancel Edit
             </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Type
+            </label>
+            <select
+              value={form.type}
+              onChange={(e) => handleTypeChange(e.target.value)}
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            >
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
           </div>
-        </form>
-      </HoloCard>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Category
+            </label>
+            <select
+              value={form.category}
+              onChange={(e) => setForm({ ...form, category: e.target.value })}
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
+            >
+              {categoriesForForm.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Amount (₹)
+            </label>
+            <input
+              type="number"
+              required
+              min="0.01"
+              step="0.01"
+              value={form.amount}
+              onChange={(e) => setForm({ ...form, amount: e.target.value })}
+              placeholder="0.00"
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Date
+            </label>
+            <input
+              type="date"
+              required
+              value={form.date}
+              onChange={(e) => setForm({ ...form, date: e.target.value })}
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-slate-600 mb-1">
+              Description
+            </label>
+            <input
+              type="text"
+              maxLength={240}
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+              placeholder="e.g., Groceries"
+              className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60"
+          >
+            <Plus className="w-4 h-4" />
+            {submitting
+              ? 'Saving...'
+              : editingId
+                ? 'Update Transaction'
+                : 'Add Transaction'}
+          </button>
+        </div>
+      </form>
 
       {/* Filters & History */}
-      <HoloCard className="overflow-hidden">
-        <div className="p-4 border-b border-cyan-500/20 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-cyan-400/70 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
               value={filters.search}
               onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-              placeholder="Search description or sector..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl holo-input text-sm"
+              placeholder="Search description or category..."
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm"
             />
           </div>
           <div className="flex flex-wrap gap-2">
             <select
               value={filters.type}
               onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-              className="px-3 py-2 rounded-xl holo-input text-sm"
+              className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
             >
               <option value="">All Types</option>
               <option value="income">Income</option>
@@ -294,9 +283,9 @@ export default function TransactionsPage() {
             <select
               value={filters.category}
               onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-              className="px-3 py-2 rounded-xl holo-input text-sm"
+              className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
             >
-              <option value="">All Sectors</option>
+              <option value="">All Categories</option>
               {allFilterCategories.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -307,50 +296,50 @@ export default function TransactionsPage() {
         </div>
 
         {loading ? (
-          <div className="p-8 text-center font-mono-tech text-sm text-cyan-300">
-            [ SCANNING LEDGER STREAM... ]
+          <div className="p-8 text-center text-sm text-slate-500">
+            Loading transactions...
           </div>
         ) : transactions.length === 0 ? (
-          <div className="p-8 text-center text-sm text-slate-400">
+          <div className="p-8 text-center text-sm text-slate-500">
             No matching transactions found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-slate-950/70 text-cyan-300/80 font-mono-tech text-[11px] uppercase tracking-wider">
+              <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                 <tr>
                   <th className="px-5 py-3">Date</th>
                   <th className="px-5 py-3">Type</th>
-                  <th className="px-5 py-3">Sector</th>
+                  <th className="px-5 py-3">Category</th>
                   <th className="px-5 py-3">Description</th>
                   <th className="px-5 py-3 text-right">Amount</th>
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-cyan-500/10">
+              <tbody className="divide-y divide-slate-100">
                 {transactions.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-cyan-500/5 transition-colors">
-                    <td className="px-5 py-3 font-mono-tech text-xs text-slate-400 whitespace-nowrap">
+                  <tr key={tx.id} className="hover:bg-slate-50/70">
+                    <td className="px-5 py-3 text-slate-600 whitespace-nowrap">
                       {formatShortDate(tx.date)}
                     </td>
                     <td className="px-5 py-3 capitalize">
                       <span
-                        className={`inline-flex px-2.5 py-0.5 rounded-full font-mono-tech text-[11px] border ${
+                        className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${
                           tx.type === 'income'
-                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
-                            : 'bg-rose-500/15 text-rose-300 border-rose-400/35'
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
                         }`}
                       >
                         {tx.type}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-slate-300">{tx.category}</td>
-                    <td className="px-5 py-3 text-slate-100">
+                    <td className="px-5 py-3 text-slate-700">{tx.category}</td>
+                    <td className="px-5 py-3 text-slate-900">
                       {tx.description || '—'}
                     </td>
                     <td
-                      className={`px-5 py-3 text-right font-mono-tech font-semibold whitespace-nowrap ${
-                        tx.type === 'income' ? 'text-emerald-300' : 'text-rose-300'
+                      className={`px-5 py-3 text-right font-semibold whitespace-nowrap ${
+                        tx.type === 'income' ? 'text-emerald-700' : 'text-rose-700'
                       }`}
                     >
                       {tx.type === 'income' ? '+' : '-'}
@@ -360,7 +349,7 @@ export default function TransactionsPage() {
                       <button
                         type="button"
                         onClick={() => startEdit(tx)}
-                        className="p-1.5 text-slate-400 hover:text-cyan-300 rounded-lg hover:bg-cyan-500/10"
+                        className="p-1.5 text-slate-500 hover:text-blue-600 rounded-md hover:bg-blue-50"
                         title="Edit transaction"
                       >
                         <Pencil className="w-4 h-4" />
@@ -368,7 +357,7 @@ export default function TransactionsPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(tx.id)}
-                        className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg hover:bg-rose-500/10 ml-1"
+                        className="p-1.5 text-slate-500 hover:text-rose-600 rounded-md hover:bg-rose-50 ml-1"
                         title="Delete transaction"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -380,7 +369,7 @@ export default function TransactionsPage() {
             </table>
           </div>
         )}
-      </HoloCard>
+      </div>
     </div>
   );
 }

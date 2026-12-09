@@ -21,17 +21,7 @@ const CLIENT_INDEX_HTML = path.join(CLIENT_DIST_DIR, 'index.html');
 export function createApp() {
   const app = express();
 
-  app.use(
-    helmet({
-      contentSecurityPolicy: {
-        directives: {
-          ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-          'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-          'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
-        },
-      },
-    })
-  );
+  app.use(helmet());
   app.use(
     cors({
       origin: process.env.CLIENT_ORIGIN

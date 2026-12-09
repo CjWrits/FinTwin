@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
-import HoloBackground from '../components/HoloBackground.jsx';
-import HoloCard from '../components/HoloCard.jsx';
-import QuantumTwinCore3D from '../components/sci/QuantumTwinCore3D.jsx';
 
 export default function AuthPage() {
   const { login, register, demoLogin } = useAuth();
@@ -59,41 +56,37 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 relative flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <HoloBackground />
-
-      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md text-center animate-fade-up">
-        {/* 3D Quantum Hologram Reactor Core */}
-        <div className="flex justify-center">
-          <QuantumTwinCore3D size={160} healthy />
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-900 text-white font-bold text-lg shadow-sm">
+          FT
         </div>
-
-        <h1 className="mt-2 font-display text-2xl font-bold tracking-wider text-cyan-100">
-          FINTWIN <span className="text-emerald-400">//</span> DIGITAL TWIN
+        <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          Personal Financial Digital Twin
         </h1>
-        <p className="mt-1.5 font-mono-tech text-xs uppercase tracking-widest text-cyan-400/80">
-          Dynamic Expense Telemetry &amp; Purchase Oracle
+        <p className="mt-1 text-sm text-slate-600">
+          Dynamic Expense Tracking &amp; Purchase Decision System
         </p>
       </div>
 
-      <div className="mt-8 relative z-10 sm:mx-auto sm:w-full sm:max-w-md animate-fade-up">
-        <HoloCard sweep className="p-7">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-7 px-6 shadow-sm border border-slate-200 rounded-2xl">
           {/* Quick Demo Banner */}
-          <div className="mb-6 p-4 rounded-xl bg-gradient-to-br from-cyan-950/70 via-slate-900/80 to-blue-950/70 border border-cyan-400/35 holo-laser-x">
+          <div className="mb-6 p-4 rounded-xl bg-blue-50 border border-blue-100">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5 animate-pulse" />
+              <Sparkles className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
               <div className="flex-1">
-                <p className="font-display text-xs uppercase tracking-wider font-semibold text-cyan-200">
-                  Instant Faculty Demo Neural Link
+                <p className="text-sm font-semibold text-slate-900">
+                  Instant Faculty Demo Account
                 </p>
-                <p className="text-xs text-slate-300 mt-1">
-                  Pre-calibrated twin with 3 months of telemetry, budgets, vaults, and commitments.
+                <p className="text-xs text-slate-600 mt-0.5">
+                  Pre-loaded with realistic income, expenses, budgets, savings goals, and commitments.
                 </p>
                 <button
                   type="button"
                   onClick={handleDemoLogin}
                   disabled={submitting}
-                  className="mt-3 w-full cyber-btn-primary inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60"
+                  className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   Launch Demo Digital Twin
@@ -103,17 +96,17 @@ export default function AuthPage() {
           </div>
 
           {/* Mode Toggle */}
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-950/80 border border-cyan-500/20 mb-5">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 mb-5">
             <button
               type="button"
               onClick={() => {
                 setMode('login');
                 setError('');
               }}
-              className={`py-2 text-xs font-mono-tech uppercase tracking-wider rounded-lg transition-all ${
+              className={`py-2 text-sm font-medium rounded-md transition-colors ${
                 mode === 'login'
-                  ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 shadow-[0_0_15px_rgba(34,211,238,0.2)]'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Sign In
@@ -124,18 +117,18 @@ export default function AuthPage() {
                 setMode('register');
                 setError('');
               }}
-              className={`py-2 text-xs font-mono-tech uppercase tracking-wider rounded-lg transition-all ${
+              className={`py-2 text-sm font-medium rounded-md transition-colors ${
                 mode === 'register'
-                  ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 shadow-[0_0_15px_rgba(34,211,238,0.2)]'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Initialize Twin
+              Create Account
             </button>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-sm text-rose-200">
+            <div className="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700">
               {error}
             </div>
           )}
@@ -143,8 +136,8 @@ export default function AuthPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'register' && (
               <div>
-                <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                  Operator Name
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Full Name
                 </label>
                 <input
                   type="text"
@@ -153,14 +146,14 @@ export default function AuthPage() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="e.g., Chirag Gupta"
-                  className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
+                  className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             )}
 
             <div>
-              <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                Access Email
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Email Address
               </label>
               <input
                 type="email"
@@ -168,13 +161,13 @@ export default function AuthPage() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="you@example.com"
-                className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                Passkey
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Password
               </label>
               <input
                 type="password"
@@ -183,14 +176,14 @@ export default function AuthPage() {
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 placeholder="Minimum 6 characters"
-                className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             {mode === 'register' && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-cyan-300/80 mb-1.5">
+                  <label className="block text-sm font-medium text-slate-700 mb-1">
                     Monthly Income (₹)
                   </label>
                   <input
@@ -201,12 +194,12 @@ export default function AuthPage() {
                     onChange={(e) =>
                       setForm({ ...form, monthlyIncome: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono-tech text-[11px] uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                    Opening Bal (₹)
+                  <label className="block text-sm font-medium text-slate-700 mb-1">
+                    Opening Balance (₹)
                   </label>
                   <input
                     type="number"
@@ -215,7 +208,7 @@ export default function AuthPage() {
                     onChange={(e) =>
                       setForm({ ...form, openingBalance: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl holo-input text-sm"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -224,16 +217,16 @@ export default function AuthPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 border border-cyan-400/40 text-cyan-100 text-sm font-semibold hover:bg-cyan-500/20 hover:border-cyan-300 transition-all disabled:opacity-60"
+              className="w-full py-2.5 px-4 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60 transition-colors"
             >
               {submitting
-                ? 'Authenticating...'
+                ? 'Please wait...'
                 : mode === 'login'
-                  ? 'Enter Command Deck'
+                  ? 'Sign In to Dashboard'
                   : 'Create Financial Twin'}
             </button>
           </form>
-        </HoloCard>
+        </div>
       </div>
     </div>
   );

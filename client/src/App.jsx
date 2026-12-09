@@ -13,9 +13,8 @@ function ProtectedRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#030712] text-cyan-300 font-mono-tech text-xs tracking-widest uppercase gap-3">
-        <span className="w-8 h-8 rounded-full border-2 border-dashed border-cyan-400 animate-orbit-slow" />
-        Synchronizing Digital Twin...
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 text-sm">
+        Loading your Financial Digital Twin...
       </div>
     );
   }
@@ -26,9 +25,8 @@ function PublicOnlyRoute({ children }) {
   const { isAuthenticated, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#030712] text-cyan-300 font-mono-tech text-xs tracking-widest uppercase gap-3">
-        <span className="w-8 h-8 rounded-full border-2 border-dashed border-cyan-400 animate-orbit-slow" />
-        Initializing...
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 text-sm">
+        Loading...
       </div>
     );
   }

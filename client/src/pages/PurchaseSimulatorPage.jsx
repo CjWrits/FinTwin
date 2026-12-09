@@ -6,58 +6,45 @@ import {
   Info,
   ShieldAlert,
   ShoppingBag,
-  Sparkles,
 } from 'lucide-react';
 import { api } from '../api/client.js';
-import HoloCard from '../components/HoloCard.jsx';
-import AnimatedNumber from '../components/sci/AnimatedNumber.jsx';
-import PurchasePhaseVectorCanvas from '../components/sci/PurchasePhaseVectorCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { EXPENSE_CATEGORIES, formatCurrency } from '../utils/format.js';
 
 const DECISION_STYLES = {
   SAFE: {
-    accent: 'emerald',
-    badge: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
-    ringOuter: 'border-emerald-400/70',
-    ringInner: 'border-cyan-400/50',
-    orbGlow: 'shadow-[0_0_34px_rgba(16,185,129,0.45)] bg-emerald-500/20 border-emerald-300/70',
+    badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    panel: 'bg-emerald-50/70 border-emerald-200',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-300',
+    iconColor: 'text-emerald-600',
     label: 'SAFE TO PURCHASE',
   },
   CONSIDER: {
-    accent: 'amber',
-    badge: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
-    ringOuter: 'border-amber-400/70',
-    ringInner: 'border-orange-400/50',
-    orbGlow: 'shadow-[0_0_34px_rgba(245,158,11,0.45)] bg-amber-500/20 border-amber-300/70',
+    badge: 'bg-amber-100 text-amber-800 border-amber-200',
+    panel: 'bg-amber-50/70 border-amber-200',
     icon: AlertTriangle,
-    iconColor: 'text-amber-300',
+    iconColor: 'text-amber-600',
     label: 'CONSIDER CAREFULLY',
   },
   'NOT RECOMMENDED': {
-    accent: 'rose',
-    badge: 'bg-rose-500/20 text-rose-200 border-rose-400/50',
-    ringOuter: 'border-rose-400/70',
-    ringInner: 'border-pink-400/50',
-    orbGlow: 'shadow-[0_0_34px_rgba(244,63,94,0.5)] bg-rose-500/20 border-rose-300/70',
+    badge: 'bg-rose-100 text-rose-800 border-rose-200',
+    panel: 'bg-rose-50/70 border-rose-200',
     icon: ShieldAlert,
-    iconColor: 'text-rose-300',
+    iconColor: 'text-rose-600',
     label: 'NOT RECOMMENDED',
   },
 };
 
 const QUICK_SCENARIOS = [
   {
-    label: 'Safe: Textbooks (₹1,200)',
+    label: 'Safe Example: Textbooks (₹1,200)',
     name: 'Semester Reference Textbooks',
     amount: '1200',
     category: 'Education',
     description: 'Course preparation material',
   },
   {
-    label: 'Consider: Shoes (₹2,500)',
+    label: 'Consider Example: Shoes (₹2,500)',
     name: 'Running Shoes',
     amount: '2500',
     category: 'Shopping',
@@ -157,57 +144,53 @@ export default function PurchaseSimulatorPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cyan-400">
-            Quantum Decision Engine
-          </p>
-          <span className="px-2.5 py-0.5 text-[10px] font-mono-tech uppercase tracking-widest rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/40">
-            Deterministic Rule-Based Core
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-slate-900">
+            Purchase Decision Simulator
+          </h1>
+          <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+            Rule-Based Digital Twin Engine
           </span>
         </div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-50 tracking-wide mt-1">
-          Purchase Decision <span className="text-cyan-400">Oracle</span>
-        </h1>
-        <p className="text-sm text-slate-400 mt-1">
-          Project purchase impact against live liquidity, category budgets, recurring commitments, and savings vaults before spending. Evaluating does <strong className="text-cyan-200">not</strong> deduct funds.
+        <p className="text-sm text-slate-600 mt-1">
+          Test a proposed purchase against your real-time balance, category budget, recurring commitments, and savings goals before spending. Evaluating does <strong>not</strong> deduct money.
         </p>
       </div>
 
       {/* Live Twin Baseline */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <HoloCard className="p-4" accent="cyan">
-          <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs font-medium text-slate-500 uppercase">
             Current Available Balance
           </p>
-          <p className="font-display text-xl font-bold text-cyan-200 mt-1">
+          <p className="text-xl font-bold text-slate-900 mt-1">
             {formatCurrency(profile.summary.availableBalance)}
           </p>
-        </HoloCard>
-        <HoloCard className="p-4" accent="amber">
-          <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs font-medium text-slate-500 uppercase">
             Active Monthly Commitments
           </p>
-          <p className="font-display text-xl font-bold text-amber-300 mt-1">
+          <p className="text-xl font-bold text-slate-900 mt-1">
             {formatCurrency(profile.summary.activeCommitments)}
           </p>
-        </HoloCard>
-        <HoloCard className="p-4" accent="violet">
-          <p className="font-mono-tech text-[11px] uppercase tracking-wider text-slate-400">
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-slate-200">
+          <p className="text-xs font-medium text-slate-500 uppercase">
             Remaining Monthly Budget
           </p>
-          <p className="font-display text-xl font-bold text-violet-200 mt-1">
+          <p className="text-xl font-bold text-slate-900 mt-1">
             {profile.summary.hasBudgets
               ? formatCurrency(profile.summary.remainingMonthlyBudget)
               : 'Not Configured'}
           </p>
-        </HoloCard>
+        </div>
       </div>
 
-      {/* Quick Scenario Chips */}
+      {/* Preset scenarios for rapid demo */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono-tech text-[11px] uppercase tracking-wider text-cyan-300/80 mr-1 flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5" />
-          Sim Presets:
+        <span className="text-xs font-medium text-slate-500 mr-1">
+          Quick Test Scenarios:
         </span>
         {QUICK_SCENARIOS.map((preset) => (
           <button
@@ -215,7 +198,7 @@ export default function PurchaseSimulatorPage() {
             type="button"
             onClick={() => handlePreset(preset)}
             disabled={evaluating}
-            className="px-3 py-1.5 rounded-xl border border-cyan-500/30 bg-slate-900/70 text-xs font-mono-tech text-cyan-200 hover:bg-cyan-500/15 hover:border-cyan-400/60 transition-all"
+            className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
           >
             {preset.label}
           </button>
@@ -224,237 +207,181 @@ export default function PurchaseSimulatorPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Input Form */}
-        <HoloCard className="lg:col-span-5 p-5 space-y-4">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <h2 className="font-display text-sm uppercase tracking-wider font-semibold text-cyan-100">
-              Propose Purchase Vector
-            </h2>
+        <form
+          onSubmit={handleSubmit}
+          className="lg:col-span-5 bg-white p-5 rounded-xl border border-slate-200 space-y-4"
+        >
+          <h2 className="text-base font-semibold text-slate-900">
+            Propose a Purchase
+          </h2>
 
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Proposed Purchase Name
+            </label>
+            <input
+              type="text"
+              required
+              minLength={2}
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              placeholder="e.g., Noise-Cancelling Headphones"
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                Proposed Purchase Name
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Purchase Amount (₹)
               </label>
               <input
-                type="text"
+                type="number"
                 required
-                minLength={2}
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="e.g., Noise-Cancelling Headphones"
-                className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
+                min="1"
+                step="0.01"
+                value={form.amount}
+                onChange={(e) => setForm({ ...form, amount: e.target.value })}
+                placeholder="3500"
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
               />
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                  Amount (₹)
-                </label>
-                <input
-                  type="number"
-                  required
-                  min="1"
-                  step="0.01"
-                  value={form.amount}
-                  onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                  placeholder="3500"
-                  className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                  Sector
-                </label>
-                <select
-                  value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
-                >
-                  {EXPENSE_CATEGORIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
             </div>
 
             <div>
-              <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                Optional Context
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Spending Category
               </label>
-              <textarea
-                rows={2}
-                maxLength={240}
-                value={form.description}
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
-                placeholder="Purpose or justification..."
-                className="w-full px-3.5 py-2.5 rounded-xl holo-input text-sm"
-              />
-            </div>
-
-            {error && (
-              <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-sm text-rose-200">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={evaluating}
-              className="cyber-btn-primary w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold disabled:opacity-60"
-            >
-              <BrainCircuit className="w-4 h-4" />
-              {evaluating ? 'Running Hologram Projection...' : 'Evaluate Purchase'}
-            </button>
-
-            <p className="text-xs text-slate-400 flex items-start gap-1.5">
-              <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-              Evaluations execute on the server without altering your balance until you explicitly click &ldquo;Confirm Purchase&rdquo;.
-            </p>
-          </form>
-        </HoloCard>
-
-        {/* Holographic Decision Output + Scientific Phase-Space Trajectory */}
-        <div className="lg:col-span-7 space-y-4">
-          <HoloCard className="p-4" accent={style?.accent || 'cyan'}>
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-cyan-300">
-                Stochastic Cashflow Phase-Space Vector Projection
-              </span>
-              <span className="font-mono-tech text-[10px] text-emerald-300 uppercase">
-                Monte-Carlo Envelope
-              </span>
-            </div>
-            <PurchasePhaseVectorCanvas evaluation={evaluation} />
-          </HoloCard>
-
-          {!evaluation ? (
-            <HoloCard sweep className="p-10 text-center space-y-5 holo-laser-x">
-              <div
-                className="relative inline-flex items-center justify-center w-32 h-32 mx-auto animate-holo-float"
-                style={{ perspective: '600px' }}
+              <select
+                value={form.category}
+                onChange={(e) => setForm({ ...form, category: e.target.value })}
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
               >
-                <span className="absolute inset-0 rounded-full border-2 border-cyan-400/70 animate-gyro-a shadow-[0_0_16px_rgba(34,211,238,0.4)]" />
-                <span className="absolute inset-2 rounded-full border-2 border-violet-400/60 animate-gyro-b" />
-                <span
-                  className="absolute inset-3 rounded-full animate-radar-sweep"
-                  style={{
-                    background:
-                      'conic-gradient(from 0deg, rgba(34,211,238,0.35) 0deg, transparent 65deg, transparent 360deg)',
-                  }}
-                />
-                <BrainCircuit className="w-10 h-10 text-cyan-200 relative z-10 animate-pulse" />
-              </div>
-              <p className="font-display text-sm uppercase tracking-wider text-cyan-100">
-                Quantum Oracle Scanning Ready
+                {EXPENSE_CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Optional Description
+            </label>
+            <textarea
+              rows={2}
+              maxLength={240}
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+              placeholder="Why are you considering this purchase?"
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+          </div>
+
+          {error && (
+            <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-sm text-rose-700">
+              {error}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            disabled={evaluating}
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60"
+          >
+            <BrainCircuit className="w-4 h-4" />
+            {evaluating ? 'Running Twin Evaluation...' : 'Evaluate Purchase'}
+          </button>
+
+          <p className="text-xs text-slate-500 flex items-start gap-1.5">
+            <Info className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+            Evaluation runs strictly on the backend and never changes your stored balance unless you click &ldquo;Confirm Purchase&rdquo;.
+          </p>
+        </form>
+
+        {/* Evaluation Output */}
+        <div className="lg:col-span-7">
+          {!evaluation ? (
+            <div className="bg-white p-10 rounded-xl border border-slate-200 text-center space-y-2">
+              <BrainCircuit className="w-10 h-10 text-slate-300 mx-auto" />
+              <p className="text-sm font-medium text-slate-700">
+                Enter a purchase proposal or choose a Quick Test Scenario
               </p>
-              <p className="text-xs text-slate-400 max-w-md mx-auto">
-                Submit a purchase proposal or select a simulation preset to project balance impact, category budget margins, and commitment safety.
+              <p className="text-xs text-slate-500">
+                The engine will project your post-purchase balance, category budget impact, and commitment safety.
               </p>
-            </HoloCard>
+            </div>
           ) : (
-            <HoloCard
-              sweep
-              accent={style.accent}
-              className="p-6 space-y-5 animate-fade-up holo-laser-x"
-            >
-              {/* Holographic 3D Gyroscope Verdict Core */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div
-                    className="relative w-20 h-20 shrink-0 flex items-center justify-center animate-holo-float"
-                    style={{ perspective: '500px' }}
-                  >
-                    <span
-                      className={`absolute inset-0 rounded-full border-2 ${style.ringOuter} animate-gyro-a`}
-                    />
-                    <span
-                      className={`absolute inset-1.5 rounded-full border-2 ${style.ringInner} animate-gyro-b`}
-                    />
-                    <div
-                      className={`w-12 h-12 rounded-full border flex items-center justify-center relative z-10 ${style.orbGlow}`}
-                    >
-                      <DecisionIcon className={`w-6 h-6 ${style.iconColor} animate-pulse`} />
-                    </div>
-                  </div>
+            <div className={`p-6 rounded-xl border space-y-5 bg-white ${style.panel}`}>
+              {/* Decision Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <DecisionIcon className={`w-7 h-7 ${style.iconColor}`} />
                   <div>
                     <span
-                      className={`inline-flex px-3 py-1 rounded-full font-mono-tech text-[11px] font-bold uppercase tracking-wider border ${style.badge}`}
+                      className={`inline-flex px-3 py-1 rounded-full text-xs font-bold border ${style.badge}`}
                     >
                       {style.label}
                     </span>
-                    <h3 className="font-display text-lg font-bold text-white mt-1.5">
-                      {evaluation.proposal.name}{' '}
-                      <span className="text-slate-400 font-normal text-sm">
-                        ({evaluation.proposal.category})
-                      </span>
+                    <h3 className="text-lg font-bold text-slate-900 mt-1">
+                      {evaluation.proposal.name} ({evaluation.proposal.category})
                     </h3>
                   </div>
                 </div>
                 <div className="text-left sm:text-right">
-                  <p className="font-mono-tech text-[10px] text-slate-400 uppercase tracking-widest">
-                    Proposed Outflow
-                  </p>
-                  <p className="font-display text-2xl font-bold text-cyan-100">
+                  <p className="text-xs text-slate-500 uppercase">Proposed Cost</p>
+                  <p className="text-xl font-bold text-slate-900">
                     {formatCurrency(evaluation.metrics.proposedAmount)}
                   </p>
                 </div>
               </div>
 
               {/* Human-Readable Explanation */}
-              <div className="p-4 rounded-xl bg-slate-950/75 border border-cyan-500/25 text-sm text-slate-200 leading-relaxed">
+              <div className="p-4 rounded-lg bg-white border border-slate-200 text-sm text-slate-800 leading-relaxed">
                 {evaluation.explanation}
               </div>
 
               {/* Core Projection Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3 rounded-xl bg-slate-950/65 border border-slate-800">
-                  <p className="font-mono-tech text-[10px] text-slate-400 uppercase">
-                    Current Bal
-                  </p>
-                  <p className="font-display text-sm font-bold text-slate-100 mt-1">
+                <div className="p-3 rounded-lg bg-white border border-slate-200">
+                  <p className="text-[11px] text-slate-500 uppercase">Current Balance</p>
+                  <p className="text-sm font-bold text-slate-900 mt-0.5">
                     {formatCurrency(evaluation.metrics.currentAvailableBalance)}
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/65 border border-slate-800">
-                  <p className="font-mono-tech text-[10px] text-slate-400 uppercase">
-                    Projected Bal
-                  </p>
+                <div className="p-3 rounded-lg bg-white border border-slate-200">
+                  <p className="text-[11px] text-slate-500 uppercase">Projected Balance</p>
                   <p
-                    className={`font-display text-sm font-bold mt-1 ${
+                    className={`text-sm font-bold mt-0.5 ${
                       evaluation.metrics.projectedBalance < 0
-                        ? 'text-rose-400'
-                        : 'text-cyan-200'
+                        ? 'text-rose-600'
+                        : 'text-slate-900'
                     }`}
                   >
-                    <AnimatedNumber
-                      value={evaluation.metrics.projectedBalance}
-                      formatter={formatCurrency}
-                    />
+                    {formatCurrency(evaluation.metrics.projectedBalance)}
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/65 border border-slate-800">
-                  <p className="font-mono-tech text-[10px] text-slate-400 uppercase">
-                    Budget Before
+                <div className="p-3 rounded-lg bg-white border border-slate-200">
+                  <p className="text-[11px] text-slate-500 uppercase">
+                    Cat. Budget Before
                   </p>
-                  <p className="font-display text-sm font-bold text-slate-100 mt-1">
+                  <p className="text-sm font-bold text-slate-900 mt-0.5">
                     {evaluation.metrics.hasCategoryBudget
                       ? formatCurrency(evaluation.metrics.remainingCategoryBudgetBefore)
                       : 'No Limit'}
                   </p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/65 border border-slate-800">
-                  <p className="font-mono-tech text-[10px] text-slate-400 uppercase">
-                    Budget After
+                <div className="p-3 rounded-lg bg-white border border-slate-200">
+                  <p className="text-[11px] text-slate-500 uppercase">
+                    Cat. Budget After
                   </p>
                   <p
-                    className={`font-display text-sm font-bold mt-1 ${
+                    className={`text-sm font-bold mt-0.5 ${
                       evaluation.metrics.hasCategoryBudget &&
                       evaluation.metrics.remainingCategoryBudgetAfter < 0
-                        ? 'text-rose-400'
-                        : 'text-emerald-300'
+                        ? 'text-rose-600'
+                        : 'text-slate-900'
                     }`}
                   >
                     {evaluation.metrics.hasCategoryBudget
@@ -464,65 +391,65 @@ export default function PurchaseSimulatorPage() {
                 </div>
               </div>
 
-              {/* Rule-by-Rule Diagnostic Matrix */}
-              <div className="bg-slate-950/70 rounded-xl border border-cyan-500/20 p-4 space-y-2.5">
-                <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-widest text-cyan-300/80">
-                  Rule-by-Rule Diagnostic Telemetry
+              {/* Rule Breakdown */}
+              <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-2.5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Rule-by-Rule Evaluation Breakdown
                 </p>
                 {evaluation.findings.map((f, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 text-xs border-t border-cyan-500/10 pt-2.5 first:border-t-0 first:pt-0"
+                    className="flex items-start gap-2.5 text-xs border-t border-slate-100 pt-2 first:border-t-0 first:pt-0"
                   >
                     <span
-                      className={`px-2 py-0.5 rounded font-mono-tech text-[10px] font-bold uppercase shrink-0 border ${
+                      className={`px-2 py-0.5 rounded font-semibold uppercase shrink-0 ${
                         f.severity === 'critical'
-                          ? 'bg-rose-500/20 text-rose-300 border-rose-400/40'
+                          ? 'bg-rose-100 text-rose-700'
                           : f.severity === 'warning'
-                            ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+                            ? 'bg-amber-100 text-amber-800'
                             : f.severity === 'pass'
-                              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-                              : 'bg-slate-800 text-slate-300 border-slate-700'
+                              ? 'bg-emerald-100 text-emerald-700'
+                              : 'bg-slate-100 text-slate-700'
                       }`}
                     >
                       {f.severity}
                     </span>
                     <div>
-                      <p className="font-semibold text-slate-100">{f.rule}</p>
-                      <p className="text-slate-400 mt-0.5">{f.detail}</p>
+                      <p className="font-semibold text-slate-900">{f.rule}</p>
+                      <p className="text-slate-600 mt-0.5">{f.detail}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Explicit Confirm Purchase Action */}
-              <div className="pt-3 border-t border-cyan-500/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="pt-2 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 {confirmedTx ? (
-                  <div className="flex items-center gap-2 text-sm font-medium text-emerald-200 bg-emerald-950/60 border border-emerald-400/40 px-4 py-2.5 rounded-xl w-full">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                  <div className="flex items-center gap-2 text-sm font-medium text-emerald-800 bg-emerald-100/80 px-3.5 py-2 rounded-lg w-full">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>
-                      Purchase executed! Recorded single expense of{' '}
-                      {formatCurrency(confirmedTx.amount)} and synced your Digital Twin.
+                      Purchase confirmed! Recorded single expense of{' '}
+                      {formatCurrency(confirmedTx.amount)} and updated your Digital Twin.
                     </span>
                   </div>
                 ) : (
                   <>
-                    <p className="text-xs text-slate-400">
-                      Ready to commit? Confirming records this purchase once as an expense.
+                    <p className="text-xs text-slate-600">
+                      Ready to proceed? Confirming records this purchase once as an expense.
                     </p>
                     <button
                       type="button"
                       onClick={handleConfirmPurchase}
                       disabled={confirming}
-                      className="cyber-btn-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold disabled:opacity-60 shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 shrink-0"
                     >
                       <ShoppingBag className="w-4 h-4" />
-                      {confirming ? 'Committing...' : 'Confirm Purchase'}
+                      {confirming ? 'Recording Purchase...' : 'Confirm Purchase'}
                     </button>
                   </>
                 )}
               </div>
-            </HoloCard>
+            </div>
           )}
         </div>
       </div>

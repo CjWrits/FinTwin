@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CalendarClock, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
 import { api } from '../api/client.js';
-import HoloCard from '../components/HoloCard.jsx';
-import TwinHelixCalibrationCanvas from '../components/sci/TwinHelixCalibrationCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { EXPENSE_CATEGORIES, formatCurrency } from '../utils/format.js';
 
@@ -49,7 +47,7 @@ export default function ProfilePage() {
       setProfile(data.profile);
       setFeedback({
         type: 'success',
-        message: 'Twin Core baseline updated and balances recalculated.',
+        message: 'Profile updated and Digital Twin balances recalculated.',
       });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -73,7 +71,7 @@ export default function ProfilePage() {
       setCommitmentForm({ title: '', amount: '', category: 'Bills', dueDayOfMonth: '5' });
       setFeedback({
         type: 'success',
-        message: 'Recurring commitment registered in Twin Core.',
+        message: 'Recurring commitment added to your Digital Twin.',
       });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -108,7 +106,7 @@ export default function ProfilePage() {
       setProfile(data.profile);
       setFeedback({
         type: 'success',
-        message: 'Account recalibrated to the clean demonstration dataset.',
+        message: 'Your account has been reset to the clean demonstration dataset.',
       });
     } catch (err) {
       setFeedback({ type: 'error', message: err.message });
@@ -120,28 +118,20 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-cyan-400">
-          Twin Configuration
-        </p>
-        <h1 className="font-display text-2xl font-bold text-slate-50 tracking-wide mt-0.5">
-          Twin Core &amp; Commitments
+        <h1 className="text-2xl font-bold text-slate-900">
+          User Profile &amp; Commitments
         </h1>
-        <p className="text-sm text-slate-400 mt-0.5">
-          Calibrate opening balance, monthly income baseline, recurring commitments, and demo data reset.
+        <p className="text-sm text-slate-600 mt-0.5">
+          Configure your opening balance, monthly income baseline, recurring commitments, and demo data controls.
         </p>
       </div>
-
-      {/* 24/7 3D Double-Helix Twin Synchronization */}
-      <HoloCard className="p-4" accent="violet">
-        <TwinHelixCalibrationCanvas operatorName={profile.user.name} />
-      </HoloCard>
 
       {feedback && (
         <div
           className={`p-3.5 rounded-xl border text-sm ${
             feedback.type === 'success'
-              ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200'
-              : 'bg-rose-950/50 border-rose-500/40 text-rose-200'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-rose-50 border-rose-200 text-rose-700'
           }`}
         >
           {feedback.message}
@@ -150,91 +140,92 @@ export default function ProfilePage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Profile Form */}
-        <HoloCard className="p-5">
-          <form onSubmit={handleSaveProfile} className="space-y-4">
-            <h2 className="font-display text-sm uppercase tracking-wider font-semibold text-cyan-100">
-              Financial Baseline Settings
-            </h2>
+        <form
+          onSubmit={handleSaveProfile}
+          className="bg-white p-5 rounded-xl border border-slate-200 space-y-4"
+        >
+          <h2 className="text-base font-semibold text-slate-900">
+            Financial Baseline Settings
+          </h2>
 
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Full Name
+            </label>
+            <input
+              type="text"
+              required
+              minLength={2}
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              Email (Read-Only)
+            </label>
+            <input
+              type="email"
+              disabled
+              value={profile.user.email}
+              className="w-full px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-500 text-sm"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                Operator Name
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Monthly Income (₹)
               </label>
               <input
-                type="text"
+                type="number"
+                min="0"
+                step="0.01"
                 required
-                minLength={2}
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full px-3.5 py-2 rounded-xl holo-input text-sm"
+                value={form.monthlyIncome}
+                onChange={(e) => setForm({ ...form, monthlyIncome: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
               />
             </div>
 
             <div>
-              <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                Access Email (Locked)
+              <label className="block text-sm font-medium text-slate-700 mb-1">
+                Opening Balance (₹)
               </label>
               <input
-                type="email"
-                disabled
-                value={profile.user.email}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-800 bg-slate-950/60 text-slate-500 text-sm"
+                type="number"
+                step="0.01"
+                required
+                value={form.openingBalance}
+                onChange={(e) => setForm({ ...form, openingBalance: e.target.value })}
+                className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-sm"
               />
             </div>
+          </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                  Monthly Income (₹)
-                </label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  required
-                  value={form.monthlyIncome}
-                  onChange={(e) => setForm({ ...form, monthlyIncome: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl holo-input text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block font-mono-tech text-xs uppercase tracking-wider text-cyan-300/80 mb-1.5">
-                  Opening Balance (₹)
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  required
-                  value={form.openingBalance}
-                  onChange={(e) => setForm({ ...form, openingBalance: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl holo-input text-sm"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={savingProfile}
-              className="cyber-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold disabled:opacity-60"
-            >
-              <Save className="w-4 h-4" />
-              {savingProfile ? 'Syncing...' : 'Save Profile'}
-            </button>
-          </form>
-        </HoloCard>
+          <button
+            type="submit"
+            disabled={savingProfile}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60"
+          >
+            <Save className="w-4 h-4" />
+            {savingProfile ? 'Saving...' : 'Save Profile'}
+          </button>
+        </form>
 
         {/* Demo Data Reset Card */}
-        <HoloCard sweep accent="violet" className="p-5 flex flex-col justify-between space-y-4">
+        <div className="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between space-y-4">
           <div className="space-y-2">
-            <h2 className="font-display text-sm uppercase tracking-wider font-semibold text-violet-200">
+            <h2 className="text-base font-semibold text-slate-900">
               Demo Dataset Initialization
             </h2>
-            <p className="text-sm text-slate-300">
-              Reset your account to a realistic, internally consistent sample financial profile (opening balance, 3 months of income &amp; expenses, category budgets, 2 savings vaults, and 2 recurring commitments).
+            <p className="text-sm text-slate-600">
+              Load or reset a realistic, internally consistent sample financial profile (opening balance, 3 months of income &amp; expenses, category budgets, 2 savings goals, and 2 recurring commitments).
             </p>
-            <p className="text-xs text-slate-400">
-              This action is strictly isolated to <strong className="text-slate-200">your</strong> account and never modifies other users.
+            <p className="text-xs text-slate-500">
+              This action only resets <strong>your own</strong> records and never affects other registered users.
             </p>
           </div>
           <div>
@@ -242,28 +233,28 @@ export default function ProfilePage() {
               type="button"
               onClick={handleResetDemoData}
               disabled={resettingDemo}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600/80 border border-violet-400/50 text-white text-sm font-semibold hover:bg-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] disabled:opacity-60 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60"
             >
               <RotateCcw className="w-4 h-4" />
               {resettingDemo ? 'Initializing Demo Data...' : 'Initialize / Reset Demo Data'}
             </button>
           </div>
-        </HoloCard>
+        </div>
       </div>
 
       {/* Recurring Commitments Section */}
-      <HoloCard className="p-5 space-y-4" accent="amber">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+        <div className="flex items-center justify-between">
           <div>
-            <h2 className="font-display text-sm uppercase tracking-wider font-semibold text-amber-200 flex items-center gap-2">
-              <CalendarClock className="w-4 h-4 text-amber-400" />
+            <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <CalendarClock className="w-4 h-4 text-blue-600" />
               Recurring Monthly Commitments
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Active commitments are reserved by the Purchase Oracle before approving discretionary outflow.
+            <p className="text-xs text-slate-500 mt-0.5">
+              Active commitments are reserved by the Purchase Evaluation Engine before recommending discretionary spending.
             </p>
           </div>
-          <span className="font-mono-tech text-sm font-semibold text-amber-300">
+          <span className="text-sm font-semibold text-slate-900">
             Active Total: {formatCurrency(profile.summary.activeCommitments)}
           </span>
         </div>
@@ -281,7 +272,7 @@ export default function ProfilePage() {
               setCommitmentForm({ ...commitmentForm, title: e.target.value })
             }
             placeholder="e.g., Hostel Rent"
-            className="px-3 py-2 rounded-xl holo-input text-sm"
+            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
           />
           <input
             type="number"
@@ -293,14 +284,14 @@ export default function ProfilePage() {
               setCommitmentForm({ ...commitmentForm, amount: e.target.value })
             }
             placeholder="Amount (₹)"
-            className="px-3 py-2 rounded-xl holo-input text-sm"
+            className="px-3 py-2 rounded-lg border border-slate-300 text-sm"
           />
           <select
             value={commitmentForm.category}
             onChange={(e) =>
               setCommitmentForm({ ...commitmentForm, category: e.target.value })
             }
-            className="px-3 py-2 rounded-xl holo-input text-sm"
+            className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"
           >
             {EXPENSE_CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -311,7 +302,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={savingCommitment}
-            className="cyber-btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800"
           >
             <Plus className="w-4 h-4" />
             Add Commitment
@@ -319,43 +310,43 @@ export default function ProfilePage() {
         </form>
 
         {profile.commitments.length === 0 ? (
-          <p className="text-sm text-slate-400 py-3">
+          <p className="text-sm text-slate-500 py-3">
             No recurring commitments configured.
           </p>
         ) : (
-          <div className="divide-y divide-cyan-500/15 border-t border-cyan-500/15">
+          <div className="divide-y divide-slate-100 border-t border-slate-100">
             {profile.commitments.map((c) => (
               <div
                 key={c.id}
                 className="py-3 flex flex-wrap items-center justify-between gap-3 text-sm"
               >
                 <div>
-                  <p className="font-medium text-slate-100">
+                  <p className="font-medium text-slate-900">
                     {c.title}{' '}
-                    <span className="font-mono-tech text-xs text-slate-400">
-                      ({c.category} • Day {c.dueDayOfMonth})
+                    <span className="text-xs font-normal text-slate-500">
+                      ({c.category} • Due day {c.dueDayOfMonth})
                     </span>
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono-tech font-semibold text-amber-200">
+                  <span className="font-semibold text-slate-900">
                     {formatCurrency(c.amount)}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleToggleCommitment(c)}
-                    className={`px-2.5 py-1 rounded-full font-mono-tech text-[11px] border ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium ${
                       c.active
-                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
-                        : 'bg-slate-800 text-slate-400 border-slate-700'
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : 'bg-slate-100 text-slate-600'
                     }`}
                   >
-                    {c.active ? 'ACTIVE' : 'PAUSED'}
+                    {c.active ? 'Active' : 'Paused'}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDeleteCommitment(c.id)}
-                    className="p-1 text-slate-400 hover:text-rose-400"
+                    className="p-1 text-slate-400 hover:text-rose-600"
                     title="Delete commitment"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -365,7 +356,7 @@ export default function ProfilePage() {
             ))}
           </div>
         )}
-      </HoloCard>
+      </div>
     </div>
   );
 }
