@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client.js';
 import HoloCard from '../components/HoloCard.jsx';
+import PurchasePhaseVectorCanvas from '../components/sci/PurchasePhaseVectorCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { EXPENSE_CATEGORIES, formatCurrency } from '../utils/format.js';
 
@@ -314,8 +315,20 @@ export default function PurchaseSimulatorPage() {
           </form>
         </HoloCard>
 
-        {/* Holographic Decision Output */}
-        <div className="lg:col-span-7">
+        {/* Holographic Decision Output + Scientific Phase-Space Trajectory */}
+        <div className="lg:col-span-7 space-y-4">
+          <HoloCard className="p-4" accent={style?.accent || 'cyan'}>
+            <div className="flex items-center justify-between mb-2">
+              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-cyan-300">
+                Stochastic Cashflow Phase-Space Vector Projection
+              </span>
+              <span className="font-mono-tech text-[10px] text-emerald-300 uppercase">
+                Monte-Carlo Envelope
+              </span>
+            </div>
+            <PurchasePhaseVectorCanvas evaluation={evaluation} />
+          </HoloCard>
+
           {!evaluation ? (
             <HoloCard sweep className="p-10 text-center space-y-5 holo-laser-x">
               <div

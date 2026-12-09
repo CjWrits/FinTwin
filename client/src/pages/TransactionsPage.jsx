@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { api } from '../api/client.js';
 import HoloCard from '../components/HoloCard.jsx';
+import LedgerPacketMatrixCanvas from '../components/sci/LedgerPacketMatrixCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   EXPENSE_CATEGORIES,
@@ -138,27 +139,9 @@ export default function TransactionsPage() {
         </p>
       </div>
 
-      {/* 24/7 Data Packet Bus Conduit */}
-      <HoloCard className="p-3.5 holo-laser-x overflow-hidden" accent="cyan">
-        <div className="flex items-center justify-between gap-4">
-          <span className="font-mono-tech text-[10px] uppercase tracking-widest text-cyan-300 flex items-center gap-2 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-            Packet Bus Live
-          </span>
-          <div className="flex-1 overflow-hidden">
-            <div className="animate-marquee font-mono-tech text-[10px] text-emerald-300/80 tracking-widest uppercase whitespace-nowrap">
-              <span className="mx-6">
-                &gt;&gt;&gt; INGESTING_LEDGER_STREAM &gt;&gt;&gt; VALIDATION_ACTIVE &gt;&gt;&gt; PAISE_INTEGER_PRECISION &gt;&gt;&gt; SYNCING_TWIN_STATE
-              </span>
-              <span className="mx-6">
-                &gt;&gt;&gt; INGESTING_LEDGER_STREAM &gt;&gt;&gt; VALIDATION_ACTIVE &gt;&gt;&gt; PAISE_INTEGER_PRECISION &gt;&gt;&gt; SYNCING_TWIN_STATE
-              </span>
-            </div>
-          </div>
-          <span className="font-mono-tech text-[10px] text-cyan-300 shrink-0">
-            {transactions.length} Records
-          </span>
-        </div>
+      {/* 24/7 Scientific Telemetry Packet Conduit */}
+      <HoloCard className="p-3.5" accent="cyan">
+        <LedgerPacketMatrixCanvas transactionCount={transactions.length} />
       </HoloCard>
 
       {feedback && (

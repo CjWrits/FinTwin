@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api/client.js';
 import HoloCard from '../components/HoloCard.jsx';
+import BudgetFourierSpectrum from '../components/sci/BudgetFourierSpectrum.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   EXPENSE_CATEGORIES,
@@ -132,41 +133,9 @@ export default function BudgetsPage() {
         </div>
       )}
 
-      {/* 24/7 Shield Harmonic Wave Monitor */}
-      <HoloCard className="p-4 overflow-hidden" accent="cyan">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-            <span className="font-mono-tech text-xs uppercase tracking-widest text-cyan-200">
-              24/7 Shield Harmonic Analyzer
-            </span>
-          </div>
-          <div className="flex-1 max-w-md h-8 overflow-hidden relative rounded-lg bg-slate-950/70 border border-cyan-500/20">
-            <svg
-              className="w-[200%] h-full animate-wave-shift"
-              viewBox="0 0 400 40"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M0,20 Q25,4 50,20 T100,20 T150,20 T200,20 T250,20 T300,20 T350,20 T400,20"
-                fill="none"
-                stroke="#22d3ee"
-                strokeWidth="2"
-                style={{ filter: 'drop-shadow(0 0 5px #22d3ee)' }}
-              />
-              <path
-                d="M0,20 Q25,36 50,20 T100,20 T150,20 T200,20 T250,20 T300,20 T350,20 T400,20"
-                fill="none"
-                stroke="#34d399"
-                strokeWidth="1.5"
-                opacity="0.7"
-              />
-            </svg>
-          </div>
-          <span className="font-mono-tech text-[11px] text-emerald-300">
-            {budgets.length} Active Shields
-          </span>
-        </div>
+      {/* 24/7 Scientific Fourier Harmonic & Spectral Load Analyzer */}
+      <HoloCard className="p-4" accent="cyan">
+        <BudgetFourierSpectrum budgets={budgets} />
       </HoloCard>
 
       {/* Monthly Budget Summary */}

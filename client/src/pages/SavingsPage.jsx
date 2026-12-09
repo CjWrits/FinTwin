@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pencil, PiggyBank, Plus, Trash2 } from 'lucide-react';
 import { api } from '../api/client.js';
 import HoloCard from '../components/HoloCard.jsx';
+import OrbitalGravityVaultCanvas from '../components/sci/OrbitalGravityVaultCanvas.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, formatShortDate, toInputDate } from '../utils/format.js';
 
@@ -129,6 +130,19 @@ export default function SavingsPage() {
           {feedback.message}
         </div>
       )}
+
+      {/* 24/7 Keplerian Orbital Mechanics Visualizer */}
+      <HoloCard className="p-4" accent="emerald">
+        <div className="flex items-center justify-between mb-2">
+          <span className="font-mono-tech text-[11px] uppercase tracking-widest text-emerald-300">
+            Keplerian Savings Vault Gravity Simulation
+          </span>
+          <span className="font-mono-tech text-[10px] text-cyan-300 uppercase">
+            {savingsGoals.length} Orbiting Nodes
+          </span>
+        </div>
+        <OrbitalGravityVaultCanvas goals={savingsGoals} />
+      </HoloCard>
 
       {/* Overall Savings Banner */}
       <HoloCard sweep accent="emerald" className="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
